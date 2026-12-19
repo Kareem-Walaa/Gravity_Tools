@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://virtualverse.studio/sitemap.xml
+Sitemap: https://virtualverse.studio/sitemap-content.xml

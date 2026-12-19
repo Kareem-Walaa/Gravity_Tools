@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 3D Studio — 18 GitHub Repos Catalog (@0xPromptz)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-elev: #121621;
+      --bg-card: #151a27;
+      --bg-card-hover: #1b2233;
+      --bg-chip: #1c2335;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #eef2f8;
+      --text-muted: #98a3b8;
+      --text-dim: #6c7790;
+      --accent: #7c6bff;
+      --accent-2: #22d3ee;
+      --accent-soft: rgba(124, 107, 255, 0.14);
+      --accent-border: rgba(124, 107, 255, 0.4);
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --green: #34d399;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f9fbff;
+      --bg-chip: #eef2f9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #5b48f5;
+      --accent-2: #0891b2;
+      --accent-soft: rgba(91, 72, 245, 0.1);
+      --accent-border: rgba(91, 72, 245, 0.35);
+      --gold: #c98507;
+      --gold-soft: rgba(245, 185, 66, 0.18);
+      --green: #059669;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(124, 107, 255, 0.16), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 95% 5%, rgba(34, 211, 238, 0.08), transparent 65%);
+      background-attachment: fixed;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, select, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      max-width: 1480px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 28px 64px;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      padding: 18px 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      scrollbar-width: thin;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: #fff;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .side-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin: 14px 0 8px 6px;
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .side-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .side-btn:hover {
+      background: var(--bg-chip);
+      color: var(--text);
+    }
+
+    .side-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .side-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--bg-chip);
+      color: var(--text-dim);
+    }
+
+    .side-btn.active .side-count {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 4px;
+    }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .quick-item:hover {
+      background: var(--bg-chip);
+      color: var(--text);
+    }
+
+    .quick-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      width: 18px;
+      flex-shrink: 0;
+    }
+
+    .quick-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Column */
+    .main {
+      min-width: 0;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .source-pill:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .icon-btn.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .icon-btn.primary:hover {
+      filter: brightness(1.08);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 780px;
+    }
+
+    /* Pipeline Strip */
+    .pipeline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .pipeline-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .pipe-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--bg-chip);
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pipe-step:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .pipe-step.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .pipe-arrow {
+      color: var(--text-dim);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 200px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 56px 9px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-chip);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .select-ctrl {
+      padding: 8.5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .select-ctrl:focus { border-color: var(--accent); }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .view-btn {
+      padding: 8px 11px;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .view-btn.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 2px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Card Grid */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .stage-group {
+      margin-bottom: 28px;
+    }
+
+    .stage-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage-heading h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+    }
+
+    .stage-badge {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      color: var(--text-muted);
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      scroll-margin-top: 140px;
+    }
+
+    .repo-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .repo-card.bookmarked {
+      border-color: rgba(245, 185, 66, 0.55);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-id-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .repo-index {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-chip);
+      color: var(--text-dim);
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .local-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .bookmark-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--text-dim);
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .bookmark-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .bookmark-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .repo-title {
+      margin: 4px 0 2px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .repo-title a:hover {
+      color: var(--accent-2);
+    }
+
+    .repo-slug {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .tweet-quote {
+      padding: 9px 11px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .repo-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .topic-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-chip);
+      color: var(--text-muted);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: border-color 0.12s, color 0.12s;
+    }
+
+    .topic-pill:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+    }
+
+    .lang-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .act-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7.5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .act-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-chip);
+    }
+
+    .act-btn.gh {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .act-btn.gh:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Compact Table View */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      background: var(--bg-elev);
+      position: sticky;
+      top: 0;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-card-hover); }
+
+    .td-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .td-slug {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    /* Quoted Guide Footer Card */
+    .guide-banner {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .guide-banner h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 16px;
+    }
+
+    .guide-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Stack Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(680px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+    }
+
+    .code-box {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text);
+      max-height: 300px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        padding: 16px 16px 56px;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .quick-list { display: none; }
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 18px; }
+      .repo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Quick Navigation -->
+    <aside class="sidebar" aria-label="Catalog Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-icon">3D</div>
+        <div>
+          <div class="brand-title">3D Studio Catalog</div>
+          <div class="brand-sub">18 repos by @0xPromptz</div>
+        </div>
+      </div>
+
+      <div class="side-section-label">Categories</div>
+      <nav class="side-nav" id="sidebarCategories"></nav>
+
+      <div class="side-section-label">Quick Jump (#01–#18)</div>
+      <div class="quick-list" id="quickJumpList"></div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- Hero Banner -->
+      <section class="hero">
+        <div class="hero-top">
+          <a class="source-pill" href="https://x.com/0xPromptz/status/2127395342077362456" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span><strong>Promptz</strong> (@0xPromptz) &middot; Nov 30, 2026</span>
+            <span>&#8599;</span>
+          </a>
+
+          <div class="hero-actions">
+            <button class="icon-btn" id="openStackBtn" title="View bookmarked repos & export commands">
+              <span>&#9733; My Stack (<span id="stackCount">0</span>)</span>
+            </button>
+            <button class="icon-btn" id="copyAllCloneBtn" title="Copy git clone commands for visible repos">
+              <span>Copy Visible Clones</span>
+            </button>
+            <button class="icon-btn" id="themeToggle" title="Toggle light/dark mode">
+              <span id="themeIcon">&#9788; Light</span>
+            </button>
+          </div>
+        </div>
+
+        <h1>Free 3D Studio &mdash; 18 GitHub Repos</h1>
+        <p class="hero-sub">
+          &ldquo;I built my own 3D studio for free, these 18 GitHub repos are my secret &mdash; Machines. Paper. Light. Sparks. Shaders. Render.&rdquo;
+        </p>
+
+        <!-- Studio Pipeline Filter Bar -->
+        <div class="pipeline-bar" role="navigation" aria-label="Studio Pipeline Stages">
+          <span class="pipeline-label">Pipeline:</span>
+          <button class="pipe-step" data-cat="3D Scenes & Breakdowns">1. Scenes &amp; Paper</button>
+          <span class="pipe-arrow">&rarr;</span>
+          <button class="pipe-step" data-cat="Blender & AI Agents">2. Model &amp; Blender</button>
+          <span class="pipe-arrow">&rarr;</span>
+          <button class="pipe-step" data-cat="3D Engines & Frameworks">3. 3D Engines</button>
+          <span class="pipe-arrow">&rarr;</span>
+          <button class="pipe-step" data-cat="Lighting, VFX & Shaders">4. Light &amp; Shaders</button>
+          <span class="pipe-arrow">&rarr;</span>
+          <button class="pipe-step" data-cat="AI Taste & Quality">5. Taste &amp; QA</button>
+          <span class="pipe-arrow">&rarr;</span>
+          <button class="pipe-step" data-cat="Video & Render Pipeline">6. Render &amp; Export</button>
+        </div>
+
+        <!-- Live Stats -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="statRepoCount">70</div>
+            <div class="stat-lbl">Total Cataloged Repos (18 Core + 52 Added)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statTotalStars">&mdash;</div>
+            <div class="stat-lbl">Combined GitHub Stars</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statLangCount">&mdash;</div>
+            <div class="stat-lbl">Primary Languages</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statBookmarked">0</div>
+            <div class="stat-lbl">Saved in Your Stack</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticky Search & Filter Toolbar -->
+      <section class="toolbar" aria-label="Search and Filters">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search repos, descriptions, shaders, MCP, React, Blender..." autocomplete="off" />
+            <span class="kbd-hint">/</span>
+          </div>
+
+          <select id="langFilter" class="select-ctrl" aria-label="Filter by language">
+            <option value="all">All Languages</option>
+          </select>
+
+          <select id="sortSelect" class="select-ctrl" aria-label="Sort repositories">
+            <option value="order">Sort: Tweet Order (#01–#18)</option>
+            <option value="stars-desc">Sort: Most Stars</option>
+            <option value="stars-asc">Sort: Hidden Gems (Fewest Stars)</option>
+            <option value="updated">Sort: Recently Updated</option>
+            <option value="name">Sort: Name (A–Z)</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="Layout view">
+            <button class="view-btn active" data-view="grid">Cards</button>
+            <button class="view-btn" data-view="pipeline">Grouped</button>
+            <button class="view-btn" data-view="table">Table</button>
+          </div>
+        </div>
+
+        <div class="filter-chips" id="topFilterChips"></div>
+      </section>
+
+      <!-- Results Count & Active Filter Reset -->
+      <div class="results-meta">
+        <span id="resultsSummary">Showing 18 repositories</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px;">
+            <input type="checkbox" id="includeBonusToggle" checked />
+            Include expanded library &amp; bonus repos (+52)
+          </label>
+          <button class="icon-btn" id="resetFiltersBtn" style="display:none; padding:4px 10px; font-size:12px;">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Catalog Container -->
+      <section id="catalogContainer" aria-live="polite"></section>
+
+      <!-- Quoted Guide Context Banner -->
+      <section class="guide-banner">
+        <div>
+          <h3>Referenced Guide: &ldquo;The Fable 5.2 Motion Playbook: One Prompt, One Film&rdquo;</h3>
+          <p>
+            Quoted directly below @0xPromptz&rsquo;s tweet by <strong>@flxrnc</strong> (9 lessons from 40 finished films). Also mentions <code>greensock/gsap-skills</code> (19.4k &#9733;).
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="icon-btn" href="https://x.com/flxrnc/status/2120207374250049675" target="_blank" rel="noopener">Open Quoted Post &#8599;</a>
+          <a class="icon-btn primary" href="https://x.com/0xPromptz/status/2127395342077362456" target="_blank" rel="noopener">Open Original Tweet &#8599;</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- My Stack Modal -->
+  <div class="modal-backdrop" id="stackModal" role="dialog" aria-modal="true" aria-labelledby="stackModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="stackModalTitle">Your Saved 3D Studio Stack</h3>
+        <button class="icon-btn" id="closeStackModal">&times; Close</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:13px; color:var(--text-muted);" id="stackModalDesc">
+        Bookmark any repo with the &#9733; button to build your custom clone script or Markdown list.
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button class="icon-btn primary" id="copyStackBash">Copy git clone Script</button>
+        <button class="icon-btn" id="copyStackMd">Copy as Markdown</button>
+        <button class="icon-btn" id="clearStackBtn">Clear Stack</button>
+      </div>
+      <div class="code-box" id="stackOutput"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CATEGORY_META = {
+      "3D Scenes & Breakdowns": { color: "#f97316", bg: "rgba(249,115,22,0.14)", short: "Scenes & Paper" },
+      "Lighting, VFX & Shaders": { color: "#22d3ee", bg: "rgba(34,211,238,0.14)", short: "Light & Shaders" },
+      "3D Engines & Frameworks": { color: "#818cf8", bg: "rgba(129,140,248,0.16)", short: "3D Engines" },
+      "Blender & AI Agents":     { color: "#f59e0b", bg: "rgba(245,158,11,0.15)", short: "Blender & MCP" },
+      "AI Taste & Quality":      { color: "#ec4899", bg: "rgba(236,72,153,0.15)", short: "Taste & QA" },
+      "Video & Render Pipeline": { color: "#34d399", bg: "rgba(52,211,153,0.15)", short: "Video & Render" },
+      "Quoted Guide Bonus":      { color: "#a78bfa", bg: "rgba(167,139,250,0.15)", short: "Guide Bonus" },
+      "Free CC0 Assets":         { color: "#14b8a6", bg: "rgba(20,184,166,0.15)", short: "CC0 Assets" },
+      "Physics & Performance":   { color: "#ef4444", bg: "rgba(239,68,68,0.15)", short: "Physics & Perf" },
+      "Audio & Export":          { color: "#eab308", bg: "rgba(234,179,8,0.15)", short: "Audio & Export" },
+      "2D Sketch & Anime VFX":   { color: "#fb7185", bg: "rgba(251,113,133,0.15)", short: "2D & Anime VFX" },
+      "Video Analysis & AI Edit":{ color: "#06b6d4", bg: "rgba(6,182,212,0.15)", short: "AI Video & Edit" },
+      "Mesh Repair & Rigging":   { color: "#10b981", bg: "rgba(16,185,129,0.15)", short: "Mesh & Rigging" },
+      "UI & Motion Components":  { color: "#60a5fa", bg: "rgba(96,165,250,0.15)", short: "UI & Motion" }
+    };
+
+    const LANG_COLORS = {
+      JavaScript: "#f1e05a",
+      TypeScript: "#3178c6",
+      Python: "#3572A5",
+      Rust: "#dea584",
+      GLSL: "#5686a5",
+      "C++": "#f34b7d",
+      C: "#8a99ad",
+      HTML: "#e34c26",
+      CSS: "#563d7c",
+      "Markdown / Skills": "#a78bfa"
+    };
+
+    const REPOS = [
+      {
+        index: 1,
+        title: "teardown",
+        slug: "elvarofficial/teardown",
+        url: "https://github.com/elvarofficial/teardown",
+        tweetNote: "pull any machine apart and see how it works",
+        category: "3D Scenes & Breakdowns",
+        description: "A Claude Code skill that turns any machine into a 3D simulator you can take apart.",
+        stars: 4535,
+        forks: 662,
+        language: "JavaScript",
+        license: "MIT",
+        homepage: "",
+        topics: ["claude-code", "agent-skill", "3d-simulator", "machines"],
+        updatedAt: "2026-11-25"
+      },
+      {
+        index: 2,
+        title: "anatomy",
+        slug: "wheresryan22/anatomy",
+        url: "https://github.com/wheresryan22/anatomy",
+        tweetNote: "every part of a real machine, floating in place",
+        category: "3D Scenes & Breakdowns",
+        description: "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
+        stars: 29972,
+        forks: 2547,
+        language: "JavaScript",
+        license: "MIT",
+        homepage: "https://skills.wheresryan.sh/anatomy",
+        topics: ["agent-skill", "open-source", "svg", "visualization"],
+        updatedAt: "2026-10-18"
+      },
+      {
+        index: 3,
+        title: "papercraft",
+        slug: "xikhar/papercraft",
+        url: "https://github.com/xikhar/papercraft",
+        tweetNote: "3D scenes that look cut from paper",
+        category: "3D Scenes & Breakdowns",
+        description: "Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style.",
+        stars: 2290,
+        forks: 210,
+        language: "JavaScript",
+        license: "MIT",
+        homepage: "",
+        topics: ["agent-skill", "papercraft", "3d-scenes", "animation"],
+        updatedAt: "2026-11-28"
+      },
+      {
+        index: 4,
+        title: "ThreeRT",
+        slug: "meshy-dev/ThreeRT",
+        url: "https://github.com/meshy-dev/ThreeRT",
+        tweetNote: "real light and shadows, still smooth at 60 fps",
+        category: "Lighting, VFX & Shaders",
+        description: "Hardware ray-traced three.js: a real-time path tracer behind a three.js-style API. Rust + wgpu engine, TypeScript scene and gameplay packages.",
+        stars: 783,
+        forks: 61,
+        language: "Rust",
+        license: "MIT",
+        homepage: "https://threert.dev",
+        topics: ["path-tracing", "ray-tracing", "global-illumination", "webgpu", "wgpu", "threejs"],
+        updatedAt: "2026-12-01"
+      },
+      {
+        index: 5,
+        title: "three-quarks",
+        slug: "Alchemist0823/three.quarks",
+        url: "https://github.com/Alchemist0823/three.quarks",
+        tweetNote: "particle bursts that make 3D feel alive",
+        category: "Lighting, VFX & Shaders",
+        description: "General purpose particle system and VFX engine for Three.js.",
+        stars: 1383,
+        forks: 99,
+        language: "TypeScript",
+        license: "MIT",
+        homepage: "https://quarks.art",
+        topics: ["particles", "vfx", "threejs", "webgl", "animation"],
+        updatedAt: "2026-11-18"
+      },
+      {
+        index: 6,
+        title: "react-postprocessing",
+        slug: "pmndrs/react-postprocessing",
+        url: "https://github.com/pmndrs/react-postprocessing",
+        tweetNote: "glow and film grain that make 3D look real",
+        category: "Lighting, VFX & Shaders",
+        description: "Postprocessing effects wrapper (bloom, depth of field, film grain, tone mapping) for React Three Fiber.",
+        stars: 1868,
+        forks: 196,
+        language: "TypeScript",
+        license: "MIT",
+        homepage: "https://docs.pmnd.rs/react-postprocessing",
+        topics: ["postprocessing", "react-three-fiber", "threejs", "webgl", "3d"],
+        updatedAt: "2026-10-21"
+      },
+      {
+        index: 7,
+        title: "LYGIA",
+        slug: "patriciogonzalezvivo/lygia",
+        url: "https://github.com/patriciogonzalezvivo/lygia",
+        tweetNote: "copy a shader, get a whole new look",
+        category: "Lighting, VFX & Shaders",
+        description: "Granular multi-language (GLSL, HLSL, Metal, WGSL, WESL and CUDA) shader library designed for performance and flexibility.",
+        stars: 3544,
+        forks: 229,
+        language: "GLSL",
+        license: "Custom / Dual",
+        homepage: "https://lygia.xyz",
+        topics: ["glsl", "wgsl", "hlsl", "metal", "shader", "webgpu"],
+        updatedAt: "2026-10-24"
+      },
+      {
+        index: 8,
+        title: "Babylon.js",
+        slug: "BabylonJS/Babylon.js",
+        url: "https://github.com/BabylonJS/Babylon.js",
+        tweetNote: "a complete 3D engine, fully open source",
+        category: "3D Engines & Frameworks",
+        description: "A powerful, beautiful, simple, and open game and rendering engine packed into a friendly JavaScript/TypeScript framework.",
+        stars: 26553,
+        forks: 3757,
+        language: "TypeScript",
+        license: "Apache-2.0",
+        homepage: "https://www.babylonjs.com",
+        topics: ["3d", "game-engine", "webgl2", "webgpu", "webxr", "typescript"],
+        updatedAt: "2026-12-01"
+      },
+      {
+        index: 9,
+        title: "React Three Fiber",
+        slug: "pmndrs/react-three-fiber",
+        url: "https://github.com/pmndrs/react-three-fiber",
+        tweetNote: "build 3D scenes out of React pieces",
+        category: "3D Engines & Frameworks",
+        description: "A declarative React renderer for Three.js — build reusable, reactive 3D components.",
+        stars: 34058,
+        forks: 2156,
+        language: "TypeScript",
+        license: "MIT",
+        homepage: "https://docs.pmnd.rs/react-three-fiber",
+        topics: ["3d", "react", "renderer", "threejs", "animation"],
+        updatedAt: "2026-10-21"
+      },
+      {
+        index: 10,
+        title: "Three.js",
+        slug: "mrdoob/three.js",
+        url: "https://github.com/mrdoob/three.js",
+        tweetNote: "3D that runs on phones and laptops alike",
+        category: "3D Engines & Frameworks",
+        description: "The foundational JavaScript 3D library supporting WebGL, WebGPU, WebXR, and Canvas rendering across devices.",
+        stars: 119952,
+        forks: 37118,
+        language: "JavaScript",
+        license: "MIT",
+        homepage: "https://threejs.org/",
+        topics: ["3d", "webgl", "webgpu", "webxr", "javascript", "canvas"],
+        updatedAt: "2026-12-01"
+      },
+      {
+        index: 11,
+        title: "Blender",
+        slug: "blender/blender",
+        url: "https://github.com/blender/blender",
+        tweetNote: "the free app pros use for 3D films",
+        category: "Blender & AI Agents",
+        description: "Official GitHub mirror of Blender — the free, open-source 3D creation suite for modeling, rigging, animation, simulation, and rendering.",
+        stars: 22862,
+        forks: 3749,
+        language: "C++",
+        license: "GPL",
+        homepage: "https://www.blender.org",
+        topics: ["3d", "modeling", "animation", "rendering", "computer-graphics"],
+        updatedAt: "2026-12-01"
+      },
+      {
+        index: 12,
+        title: "blender-skills",
+        slug: "EL4CTEO/blender-skills",
+        url: "https://github.com/EL4CTEO/blender-skills",
+        tweetNote: "Blender shortcuts that make your agent a pro",
+        category: "Blender & AI Agents",
+        description: "Professional Blender 5.3 workflows as Agent Skills for Claude Code, Codex, Gemini CLI, Copilot and Cursor: modeling, UVs, PBR, baking, rigging, animation, export and QA.",
+        stars: 3767,
+        forks: 350,
+        language: "Python",
+        license: "MIT",
+        homepage: "",
+        topics: ["blender", "agent-skills", "bpy", "pbr", "rigging", "mcp"],
+        updatedAt: "2026-11-27"
+      },
+      {
+        index: 13,
+        title: "Blender MCP",
+        slug: "ahujasid/mcp-for-blender",
+        url: "https://github.com/ahujasid/mcp-for-blender",
+        tweetNote: "watch Claude build your scene in Blender",
+        category: "Blender & AI Agents",
+        description: "Community Model Context Protocol (MCP) plugin to control Blender 3D directly with Claude or any LLM of your choice.",
+        stars: 36575,
+        forks: 3372,
+        language: "Python",
+        license: "GPL-3.0",
+        homepage: "https://www.mcp-for-blender.com/",
+        topics: ["blender-mcp", "mcp", "claude", "3d-modeling", "llm", "python"],
+        updatedAt: "2026-12-01"
+      },
+      {
+        index: 14,
+        title: "Taste Skill",
+        slug: "Leonxlnx/taste-skill",
+        url: "https://github.com/Leonxlnx/taste-skill",
+        tweetNote: "your agent learns what looks expensive",
+        category: "AI Taste & Quality",
+        description: "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages.",
+        stars: 123901,
+        forks: 8378,
+        language: "JavaScript",
+        license: "MIT",
+        homepage: "https://tasteskill.dev",
+        topics: ["agent-skills", "anti-slop", "design-system", "ui-design", "claude-code"],
+        updatedAt: "2026-11-26"
+      },
+      {
+        index: 15,
+        title: "Impeccable",
+        slug: "pbakaus/impeccable",
+        url: "https://github.com/pbakaus/impeccable",
+        tweetNote: "a picky eye for every render",
+        category: "AI Taste & Quality",
+        description: "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+        stars: 119955,
+        forks: 7204,
+        language: "Rust",
+        license: "Apache-2.0",
+        homepage: "https://impeccable.style",
+        topics: ["agent-skills", "anti-slop", "design", "critique", "ai"],
+        updatedAt: "2026-12-01"
+      },
+      {
+        index: 16,
+        title: "HyperFrames",
+        slug: "heygen-com/hyperframes",
+        url: "https://github.com/heygen-com/hyperframes",
+        tweetNote: "your 3D scene in HTML, out as a video",
+        category: "Video & Render Pipeline",
+        description: "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+        stars: 93722,
+        forks: 8782,
+        language: "TypeScript",
+        license: "Apache-2.0",
+        homepage: "https://hyperframes.studio",
+        topics: ["html-to-video", "ai-video", "motion-graphics", "gsap", "ffmpeg", "mcp"],
+        updatedAt: "2026-12-01"
+      },
+      {
+        index: 17,
+        title: "Remotion",
+        slug: "remotion-dev/remotion",
+        url: "https://github.com/remotion-dev/remotion",
+        tweetNote: "stitch 3D shots into one video with React",
+        category: "Video & Render Pipeline",
+        description: "Make videos programmatically with React — combine web tech, Three.js scenes, and data into rendered video.",
+        stars: 76965,
+        forks: 6640,
+        language: "TypeScript",
+        license: "Remotion License",
+        homepage: "https://remotion.dev",
+        topics: ["react", "video", "programmatic-video", "javascript"],
+        updatedAt: "2026-12-01"
+      },
+      {
+        index: 18,
+        title: "FFmpeg",
+        slug: "FFmpeg/FFmpeg",
+        url: "https://github.com/FFmpeg/FFmpeg",
+        tweetNote: "your 3D film, saved and ready to post",
+        category: "Video & Render Pipeline",
+        description: "The universal cross-platform multimedia framework to decode, encode, transcode, mux, filter, and export video and audio.",
+        stars: 68609,
+        forks: 14814,
+        language: "C",
+        license: "LGPL / GPL",
+        homepage: "https://ffmpeg.org/",
+        topics: ["video", "audio", "mp4", "hevc", "streaming", "multimedia"],
+        updatedAt: "2026-11-30"
+      },
+      {
+        index: 19,
+        bonus: true,
+        title: "GSAP Skills",
+        slug: "greensock/gsap-skills",
+        url: "https://github.com/greensock/gsap-skills",
+        tweetNote: "Mentioned in the quoted Fable 5.2 Motion Playbook guide by @flxrnc",
+        category: "Quoted Guide Bonus",
+        description: "Official AI skills for GSAP. Teaches AI coding agents best practices, animation patterns, and plugin usage for GreenSock Animation Platform.",
+        stars: 19362,
+        forks: 1249,
+        language: "Markdown / Skills",
+        license: "MIT",
+        homepage: "https://gsap.com",
+        topics: ["gsap", "agent-skills", "animation", "motion"],
+        updatedAt: "2026-07-29"
+      },
+      {
+        index: 20,
+        bonus: true,
+        local: true,
+        title: "awesome-cc0",
+        slug: "madjin/awesome-cc0",
+        url: "https://github.com/madjin/awesome-cc0",
+        tweetNote: "Added for reference: curated source list of free CC0 / public domain assets (Polyhaven, ambientCG, Kenney, Quaternius, Smithsonian 3D, Freesound...)",
+        category: "Free CC0 Assets",
+        description: "Awesome list of free-to-use, public domain CC0 assets: 3D models, PBR textures, HDRIs, sound, and more. Link directory only (no bundled assets). Local copy: repos/awesome-cc0.",
+        stars: 0,
+        forks: 0,
+        language: "Markdown / Skills",
+        license: "CC0-1.0 (listed assets)",
+        homepage: "https://github.com/madjin/awesome-cc0",
+        topics: ["cc0", "public-domain", "3d-models", "textures", "assets", "awesome-list"],
+        updatedAt: "2026-12-05"
+      },
+      { index: 21, bonus: true, local: true, title: "Filament", slug: "google/filament", url: "https://github.com/google/filament", tweetNote: "real-time physically based rendering", category: "3D Engines & Frameworks", description: "Google's real-time physically based rendering engine for Android, iOS, Linux, macOS, Windows and WebGL.", stars: 20841, forks: 0, language: "C++", license: "Apache-2.0", homepage: "https://google.github.io/filament/", topics: ["pbr", "rendering", "cpp", "webgl"], updatedAt: "2026-12-05" },
+      { index: 22, bonus: true, local: true, title: "PixiJS", slug: "pixijs/pixijs", url: "https://github.com/pixijs/pixijs", tweetNote: "fast 2D graphics for anything that moves", category: "3D Engines & Frameworks", description: "Fast, flexible 2D WebGL/WebGPU renderer for the web.", stars: 49029, forks: 0, language: "TypeScript", license: "MIT", homepage: "https://pixijs.com", topics: ["2d", "webgl", "webgpu", "renderer"], updatedAt: "2026-12-01" },
+      { index: 23, bonus: true, local: true, title: "p5.js", slug: "processing/p5.js", url: "https://github.com/processing/p5.js", tweetNote: "creative coding, sketch by sketch", category: "3D Engines & Frameworks", description: "JavaScript creative-coding library for sketches, generative art and interactive graphics. (Local copy excludes test screenshots because of Windows-invalid filenames.)", stars: 24484, forks: 0, language: "JavaScript", license: "LGPL-2.1", homepage: "https://p5js.org", topics: ["creative-coding", "canvas", "generative-art"], updatedAt: "2026-12-04" },
+      { index: 24, bonus: true, local: true, title: "Zdog", slug: "metafizzy/zdog", url: "https://github.com/metafizzy/zdog", tweetNote: "round, flat 3D illustrations for the web", category: "3D Engines & Frameworks", description: "Pseudo-3D JavaScript engine for round, flat designs. Stale since 2023; no license listed on GitHub.", stars: 10747, forks: 0, language: "JavaScript", license: "None listed", homepage: "https://zzz.dog", topics: ["pseudo-3d", "canvas", "svg", "illustration"], updatedAt: "2023-07-18" },
+      { index: 25, bonus: true, local: true, title: "WebGL Fluid Simulation", slug: "PavelDoGreat/WebGL-Fluid-Simulation", url: "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation", tweetNote: "smoke and ink that really move", category: "Lighting, VFX & Shaders", description: "Interactive real-time fluid simulation in WebGL.", stars: 16992, forks: 0, language: "JavaScript", license: "MIT", homepage: "https://paveldogreat.github.io/WebGL-Fluid-Simulation/", topics: ["fluid", "webgl", "simulation"], updatedAt: "2024-11-12" },
+      { index: 26, bonus: true, local: true, title: "Bullet Physics", slug: "bulletphysics/bullet3", url: "https://github.com/bulletphysics/bullet3", tweetNote: "rigid bodies and collisions", category: "Physics & Performance", description: "Real-time collision detection and multi-physics simulation (C++). Use a WASM port such as ammo.js on the web. License is zlib-style.", stars: 14941, forks: 0, language: "C++", license: "zlib-style", homepage: "https://pybullet.org", topics: ["physics", "rigid-body", "collision"], updatedAt: "2026-10-09" },
+      { index: 27, bonus: true, local: true, title: "Planck.js", slug: "piqnt/planck.js", url: "https://github.com/piqnt/planck.js", tweetNote: "2D physics for every bounce and crash", category: "Physics & Performance", description: "2D physics engine for JavaScript, a rewrite of Box2D.", stars: 5327, forks: 0, language: "TypeScript", license: "MIT", homepage: "https://piqnt.com/planck.js/", topics: ["physics", "2d", "box2d"], updatedAt: "2026-11-14" },
+      { index: 28, bonus: true, local: true, title: "three-mesh-bvh", slug: "gkjohnson/three-mesh-bvh", url: "https://github.com/gkjohnson/three-mesh-bvh", tweetNote: "lightning-fast raycasts on huge meshes", category: "Physics & Performance", description: "BVH implementation for Three.js: fast raycasting, collision and spatial queries on large meshes.", stars: 3608, forks: 0, language: "JavaScript", license: "MIT", homepage: "https://github.com/gkjohnson/three-mesh-bvh", topics: ["threejs", "bvh", "raycast", "collision"], updatedAt: "2026-12-04" },
+      { index: 29, bonus: true, local: true, title: "meshoptimizer", slug: "zeux/meshoptimizer", url: "https://github.com/zeux/meshoptimizer", tweetNote: "compresses your models for way faster loads", category: "Physics & Performance", description: "Mesh optimization and compression library (glTF EXT_meshopt_compression).", stars: 9083, forks: 0, language: "C++", license: "MIT", homepage: "https://meshoptimizer.org", topics: ["mesh", "compression", "gltf", "optimization"], updatedAt: "2026-12-04" },
+      { index: 30, bonus: true, local: true, title: "Tone.js", slug: "Tonejs/Tone.js", url: "https://github.com/Tonejs/Tone.js", tweetNote: "synths, sequencing and sound", category: "Audio & Export", description: "Web Audio framework for interactive music and sound synthesis in the browser.", stars: 15018, forks: 0, language: "TypeScript", license: "MIT", homepage: "https://tonejs.github.io", topics: ["audio", "web-audio", "synth"], updatedAt: "2026-12-04" },
+      { index: 31, bonus: true, local: true, title: "ffmpeg.wasm", slug: "ffmpegwasm/ffmpeg.wasm", url: "https://github.com/ffmpegwasm/ffmpeg.wasm", tweetNote: "records and exports video right in the browser", category: "Audio & Export", description: "WebAssembly build of FFmpeg for in-browser video and audio processing.", stars: 18018, forks: 0, language: "C", license: "MIT", homepage: "https://ffmpegwasm.netlify.app", topics: ["ffmpeg", "wasm", "video", "export"], updatedAt: "2026-09-29" },
+      { index: 32, bonus: true, local: true, title: "claude-video (/watch)", slug: "bradautomates/claude-video", url: "https://github.com/bradautomates/claude-video", tweetNote: "Give Claude the ability to watch any video", category: "Video Analysis & AI Edit", description: "Agent skill (/watch) that downloads a video or reads a local file, extracts timestamped frames and transcripts, and hands video evidence to Claude Code or Codex.", stars: 22769, forks: 0, language: "Python", license: "MIT", homepage: "https://github.com/bradautomates/claude-video", topics: ["agent-skills", "video-analysis", "claude-code", "codex", "transcription"], updatedAt: "2026-09-25" },
+      { index: 33, bonus: true, local: true, title: "R.E.A (rea-video)", slug: "JuneYaooo/rea-video", url: "https://github.com/JuneYaooo/rea-video", tweetNote: "Reverse-engineer any video, shot by shot", category: "Video Analysis & AI Edit", description: "Shot-by-shot video reverse-engineering for AI agents: detects whether shots were filmed, AI-generated or coded, and outputs recreation briefs in the open VIDEO.md format.", stars: 16289, forks: 0, language: "Python", license: "Apache-2.0", homepage: "https://www.reavideo.ai", topics: ["video-analysis", "reverse-engineering", "videomd", "agent-skills"], updatedAt: "2026-12-05" },
+      { index: 34, bonus: true, local: true, title: "Cinematic Skill", slug: "Moh4696/cinematic-skill", url: "https://github.com/Moh4696/cinematic-skill", tweetNote: "Narrated cinematic films, built entirely from code", category: "Video & Render Pipeline", description: "Agent skill that builds narrated documentary & explainer films deterministically from code (Python + Skia) with voice timing, public-domain photos, SFX and captions.", stars: 1415, forks: 0, language: "Python", license: "MIT", homepage: "https://github.com/Moh4696/cinematic-skill", topics: ["agent-skills", "cinematic", "skia", "code-video", "documentary"], updatedAt: "2026-11-09" },
+      { index: 35, bonus: true, local: true, title: "line-art-animation", slug: "JDhruv14/line-art-animation", url: "https://github.com/JDhruv14/line-art-animation", tweetNote: "Hand-drawn ink-line characters that can walk, ride, and react", category: "2D Sketch & Anime VFX", description: "Claude skill and zero-dependency TypeScript library for animated SVG ink-line figures (walk/run gait solver, springs/wind, and day/night cycle palettes).", stars: 1617, forks: 213, language: "TypeScript", license: "MIT", homepage: "https://github.com/JDhruv14/line-art-animation", topics: ["svg", "line-art", "animation", "agent-skills", "typescript"], updatedAt: "2026-11-28" },
+      { index: 36, bonus: true, local: true, title: "Sakuga VFX", slug: "finktheartist/sakuga-vfx", url: "https://github.com/finktheartist/sakuga-vfx", tweetNote: "Japanese sakuga-style smoke and impact, blowing up wherever you click", category: "2D Sketch & Anime VFX", description: "Twelve zero-dependency Web Components (<sakuga-button>, <sakuga-toggle>, etc.) that react with anime impact frames, smoke puffs, slashes and manga SFX lettering.", stars: 1564, forks: 155, language: "HTML", license: "MIT", homepage: "https://github.com/finktheartist/sakuga-vfx", topics: ["sakuga", "anime", "vfx", "web-components", "canvas"], updatedAt: "2026-11-28" },
+      { index: 37, bonus: true, local: true, title: "Rough.js", slug: "rough-stuff/rough", url: "https://github.com/rough-stuff/rough", tweetNote: "Neat, tidy shapes that turn into pencil-drawn sketches with a twist", category: "2D Sketch & Anime VFX", description: "Lightweight Canvas & SVG graphics library that lets you draw primitives and paths in a sketchy, hand-drawn style.", stars: 21596, forks: 695, language: "TypeScript", license: "MIT", homepage: "https://roughjs.com", topics: ["hand-drawn", "sketch", "svg", "canvas", "diagrams"], updatedAt: "2024-07-28" },
+      { index: 38, bonus: true, local: true, title: "Motion Canvas", slug: "motion-canvas/motion-canvas", url: "https://github.com/motion-canvas/motion-canvas", tweetNote: "Write the animation code once, then tweak it however you like", category: "Video & Render Pipeline", description: "TypeScript generator-based procedural animation library and real-time editor for visualizing technical ideas and explainers with code.", stars: 20868, forks: 1031, language: "TypeScript", license: "MIT", homepage: "https://motioncanvas.io", topics: ["animation", "typescript", "procedural", "explainer", "video"], updatedAt: "2026-07-02" },
+      { index: 39, bonus: true, local: true, title: "Scarlet", slug: "Forward-Future/scarlet", url: "https://github.com/Forward-Future/scarlet", tweetNote: "An AI video editor that lets an agent do the work for you", category: "Video Analysis & AI Edit", description: "Open-source native desktop AI video editor (Windows, macOS, Linux) that cuts filler words, dead air, retakes, framing and captions non-destructively.", stars: 1801, forks: 194, language: "TypeScript", license: "MIT", homepage: "https://github.com/Forward-Future/scarlet", topics: ["video-editor", "ai-video", "tauri", "captions", "desktop"], updatedAt: "2026-12-10" },
+      { index: 40, bonus: true, local: true, title: "video-use", slug: "browser-use/video-use", url: "https://github.com/browser-use/video-use", tweetNote: "Dump all your raw clips in, and get back a finished edit", category: "Video Analysis & AI Edit", description: "Edit videos with coding agents: drop raw clips in a folder to cut dead air, color-grade, burn captions, and spawn sub-agents for HyperFrames/Remotion overlays.", stars: 32164, forks: 3744, language: "Python", license: "MIT", homepage: "https://video-use.com", topics: ["video-editing", "agent-skills", "claude-code", "remotion", "hyperframes"], updatedAt: "2026-10-08" },
+      { index: 41, bonus: true, local: true, title: "Real-ESRGAN", slug: "xinntao/Real-ESRGAN", url: "https://github.com/xinntao/Real-ESRGAN", tweetNote: "Bring blurry old footage back to life, as clear as new", category: "Video Analysis & AI Edit", description: "Practical algorithms and pretrained models for general image, texture, and anime/video super-resolution and restoration.", stars: 38079, forks: 4610, language: "Python", license: "BSD-3-Clause", homepage: "https://github.com/xinntao/Real-ESRGAN", topics: ["upscaling", "super-resolution", "restoration", "video", "ai"], updatedAt: "2024-08-06" },
+      { index: 42, bonus: true, local: true, localDir: "MengTo-Skills", title: "Meng To Skills", slug: "MengTo/Skills", url: "https://github.com/MengTo/Skills", tweetNote: "Professional design skills, packaged up and ready to feed your coding agent", category: "AI Taste & Quality", description: "Open-sourced SKILL.md collection from Meng To's interactive landing pages, games and films (3D cursor-tracking UI, rain-on-glass controls, animated ink layers).", stars: 9938, forks: 1132, language: "Markdown / Skills", license: "MIT", homepage: "https://github.com/MengTo/Skills", topics: ["agent-skills", "web-design", "3d-ui", "shaders", "ink"], updatedAt: "2026-12-10" },
+      { index: 43, bonus: true, local: true, title: "Hallmark", slug: "Nutlope/hallmark", url: "https://github.com/Nutlope/hallmark", tweetNote: "Keeps every frame looking human-made, not like generic AI", category: "AI Taste & Quality", description: "Anti-AI-slop design skill by Together AI for Claude Code, Codex and Cursor: 50 material themes plus real-browser linting gates against machine-made UI tells.", stars: 69097, forks: 3886, language: "Markdown / Skills", license: "MIT", homepage: "https://www.usehallmark.com", topics: ["agent-skills", "design-system", "anti-slop", "ui-lint", "themes"], updatedAt: "2026-11-11" },
+      { index: 44, bonus: true, local: true, title: "trimesh", slug: "mikedh/trimesh", url: "https://github.com/mikedh/trimesh", tweetNote: "Inspect and fix meshes in a few lines of code", category: "Mesh Repair & Rigging", description: "Pure Python library for loading, inspecting, slicing, repairing watertightness/normals, and running spatial queries on triangular 3D meshes.", stars: 3300, forks: 550, language: "Python", license: "MIT", homepage: "https://trimesh.org", topics: ["mesh-processing", "geometry", "python", "3d", "stl", "gltf"], updatedAt: "2026-12-01" },
+      { index: 45, bonus: true, local: true, title: "PyMeshLab", slug: "cnr-isti-vclab/PyMeshLab", url: "https://github.com/cnr-isti-vclab/PyMeshLab", tweetNote: "Fill holes, clean up bad faces, smooth things out", category: "Mesh Repair & Rigging", description: "Python bindings to MeshLab for automated hole filling, non-manifold cleanup, Taubin/Laplacian smoothing, Poisson reconstruction and quadric decimation.", stars: 950, forks: 110, language: "Python", license: "GPL-3.0", homepage: "https://pymeshlab.readthedocs.io", topics: ["meshlab", "mesh-repair", "decimation", "remeshing", "python"], updatedAt: "2026-11-15" },
+      { index: 46, bonus: true, local: true, title: "libigl Python", slug: "libigl/libigl-python-bindings", url: "https://github.com/libigl/libigl-python-bindings", tweetNote: "Smooth cut edges without leaving a trace", category: "Mesh Repair & Rigging", description: "Python bindings for libigl C++ geometry processing: harmonic/biharmonic deformation, geodesic distances, boundary smoothing and skinning math.", stars: 460, forks: 80, language: "C++", license: "MPL-2.0", homepage: "https://libigl.github.io/libigl-python-bindings/", topics: ["geometry-processing", "libigl", "mesh", "skinning", "python"], updatedAt: "2026-10-20" },
+      { index: 47, bonus: true, local: true, title: "Instant Meshes", slug: "wjakob/instant-meshes", url: "https://github.com/wjakob/instant-meshes", tweetNote: "Turn messy meshes into clean quads", category: "Mesh Repair & Rigging", description: "Interactive and CLI field-aligned auto-retopology generator that converts dense triangle soup into clean, animation-ready quad meshes.", stars: 6600, forks: 760, language: "C++", license: "BSD-3-Clause", homepage: "https://github.com/wjakob/instant-meshes", topics: ["retopology", "quad-mesh", "remeshing", "3d", "cli"], updatedAt: "2024-06-01" },
+      { index: 48, bonus: true, local: true, title: "GameRig", slug: "Arminando/GameRig", url: "https://github.com/Arminando/GameRig", tweetNote: "Automatic rigging that game engines recognize right away", category: "Mesh Repair & Rigging", description: "Blender 4.5 LTS / 5.0 auto-rigging extension built on Rigify that generates clean, single-hierarchy deformation skeletons for Three.js, Unity and Unreal.", stars: 450, forks: 40, language: "Python", license: "GPL-3.0", homepage: "https://github.com/Arminando/GameRig", topics: ["blender-addon", "rigging", "rigify", "gamedev", "skeleton"], updatedAt: "2026-11-20" },
+      { index: 49, bonus: true, local: true, title: "Robust Skin Weights Transfer", slug: "rin-23/RobustSkinWeightsTransferCode", url: "https://github.com/rin-23/RobustSkinWeightsTransferCode", tweetNote: "Move an old character's movements onto a new body", category: "Mesh Repair & Rigging", description: "SIGGRAPH Asia 2023 Python reference code (using libigl) for transferring skinning weights onto arbitrary or non-manifold meshes via weight inpainting.", stars: 520, forks: 55, language: "Python", license: "MIT / Academic", homepage: "https://www.dgp.toronto.edu/~rinat/projects/RobustSkinWeightsTransfer/index.html", topics: ["skinning", "rigging", "weight-transfer", "siggraph", "libigl"], updatedAt: "2024-09-10" },
+      { index: 50, bonus: true, local: true, title: "Blender Animation Retargeting", slug: "Mwni/blender-animation-retargeting", url: "https://github.com/Mwni/blender-animation-retargeting", tweetNote: "Reuse animations on a different skeleton", category: "Mesh Repair & Rigging", description: "Blender 4.4+ add-on for transferring animations and poses from a source armature (e.g. Mixamo or mocap) onto a differently proportioned target skeleton.", stars: 1100, forks: 95, language: "Python", license: "GPL-3.0", homepage: "https://github.com/Mwni/blender-animation-retargeting", topics: ["blender-addon", "retargeting", "animation", "mocap", "armature"], updatedAt: "2026-08-15" },
+      { index: 51, bonus: true, local: true, title: "Wiggle 2", slug: "shteeve3d/blender-wiggle-2", url: "https://github.com/shteeve3d/blender-wiggle-2", tweetNote: "Capes and hair sway on their own", category: "Mesh Repair & Rigging", description: "Blender add-on simulating spring/rope secondary physics on bone transforms (hair, cloth, tendons) with pinning, collision, and keyframe baking.", stars: 1650, forks: 115, language: "Python", license: "GPL-3.0", homepage: "https://github.com/shteeve3d/blender-wiggle-2", topics: ["blender-addon", "bone-physics", "secondary-motion", "animation"], updatedAt: "2025-11-01" },
+      { index: 52, bonus: true, local: true, title: "BakeLab 2", slug: "specoolar/Blender-BakeLab2", url: "https://github.com/specoolar/Blender-BakeLab2", tweetNote: "Bake materials in one click", category: "Mesh Repair & Rigging", description: "Blender add-on that unwraps, creates texture maps, and bakes procedural Cycles/PBR materials (Albedo, Normal, Roughness, AO) in one click for web export.", stars: 850, forks: 90, language: "Python", license: "GPL-3.0", homepage: "https://github.com/specoolar/Blender-BakeLab2", topics: ["blender-addon", "texture-baking", "pbr", "cycles"], updatedAt: "2024-05-12" },
+      { index: 53, bonus: true, local: true, title: "glTF-Blender-IO", slug: "KhronosGroup/glTF-Blender-IO", url: "https://github.com/KhronosGroup/glTF-Blender-IO", tweetNote: "Export glTF, open it anywhere", category: "Mesh Repair & Rigging", description: "Official Khronos Group Blender glTF 2.0 / GLB importer and exporter source (bundled with Blender; useful local reference for scripting bpy.ops.export_scene.gltf).", stars: 1950, forks: 450, language: "Python", license: "Apache-2.0", homepage: "https://www.khronos.org/gltf/", topics: ["gltf", "glb", "blender", "khronos", "3d-export"], updatedAt: "2026-12-10" },
+      { index: 54, bonus: true, local: true, title: "shadcn/ui", slug: "shadcn-ui/ui", localDir: "shadcn-ui", url: "https://github.com/shadcn-ui/ui", tweetNote: "The composable UI foundation behind modern React apps", category: "UI & Motion Components", description: "Accessible, copy-paste React + Tailwind CSS component foundation built on Radix/Base UI. Base layer for Motion Primitives, Animate UI, Cult UI and Magic UI.", stars: 130451, forks: 8500, language: "TypeScript", license: "MIT", homepage: "https://ui.shadcn.com", topics: ["shadcn-ui", "react", "tailwindcss", "radix-ui", "design-system"], updatedAt: "2026-12-10" },
+      { index: 55, bonus: true, local: true, title: "Motion Primitives", slug: "ibelick/motion-primitives", url: "https://github.com/ibelick/motion-primitives", tweetNote: "Subtle, high-craft animated React UI primitives", category: "UI & Motion Components", description: "Clean, product-grade animated React & Tailwind primitives (morphing dialogs, popovers, sliding numbers, docks, accordions) built on Motion.", stars: 7189, forks: 360, language: "TypeScript", license: "MIT", homepage: "https://motion-primitives.com", topics: ["framer-motion", "react", "tailwindcss", "ui-kit", "micro-interactions"], updatedAt: "2026-09-28" },
+      { index: 56, bonus: true, local: true, title: "Animate UI", slug: "imskyleen/animate-ui", url: "https://github.com/imskyleen/animate-ui", tweetNote: "Animated drop-in primitives for Radix UI, Base UI and shadcn/ui", category: "UI & Motion Components", description: "Drop-in animated replacements for Radix UI, Base UI and React Aria primitives—swap the import and existing shadcn/ui components animate automatically.", stars: 5347, forks: 240, language: "TypeScript", license: "MIT + Commons Clause", homepage: "https://animate-ui.com", topics: ["shadcn-ui", "radix-ui", "motion", "animated-components", "react"], updatedAt: "2026-12-11" },
+      { index: 57, bonus: true, local: true, title: "Libraries.dev", slug: "Jakubantalik/Libraries.dev", url: "https://github.com/Jakubantalik/Libraries.dev", tweetNote: "UI effect libraries and on-device ML models for next-gen UI", category: "UI & Motion Components", description: "Nine high-craft UI effect libraries (border beams, thinking orbs, voice glows, liquid metal, living bot avatars) + 3 on-device ML models for React, SwiftUI & RN.", stars: 5444, forks: 290, language: "TypeScript", license: "MIT", homepage: "https://libraries.dev", topics: ["ai-ui", "shaders", "voice-ui", "on-device-ml", "react"], updatedAt: "2026-12-11" },
+      { index: 58, bonus: true, local: true, title: "affectUI", slug: "flohoeller/affectui", url: "https://github.com/flohoeller/affectui", tweetNote: "Agent-ready React UI components and screens for AI products", category: "UI & Motion Components", description: "Single-file, zero-dependency React components, screens and blocks built for AI/agent products (reasoning traces, citations, prompts) and modern SaaS.", stars: 1200, forks: 85, language: "TypeScript", license: "MIT", homepage: "https://www.affectui.com", topics: ["ai-ui", "agent-ui", "react", "shadcn-ui", "zero-dependency"], updatedAt: "2026-12-08" },
+      { index: 59, bonus: true, local: true, title: "Cult UI", slug: "nolly-studio/cult-ui", url: "https://github.com/nolly-studio/cult-ui", tweetNote: "150+ animated shadcn/ui components for design engineers", category: "UI & Motion Components", description: "150+ MIT-licensed animated shadcn/ui components and marketing/app blocks built with Tailwind CSS and Motion.", stars: 7988, forks: 490, language: "TypeScript", license: "MIT", homepage: "https://www.cult-ui.com", topics: ["shadcn-ui", "design-engineering", "tailwindcss", "motion", "react"], updatedAt: "2026-10-29" },
+      { index: 60, bonus: true, local: true, title: "React Bits", slug: "DavidHDev/react-bits", url: "https://github.com/DavidHDev/react-bits", tweetNote: "215+ animated React components and WebGL backgrounds", category: "UI & Motion Components", description: "Large library of 215+ animated headings, interactive cards, and WebGL/shader backgrounds for standout marketing & hero pages.", stars: 54082, forks: 2400, language: "TypeScript", license: "MIT + Commons Clause", homepage: "https://reactbits.dev", topics: ["react", "animations", "webgl-backgrounds", "hero-ui", "nextjs"], updatedAt: "2026-12-06" },
+      { index: 61, bonus: true, local: true, title: "Magic UI", slug: "magicuidesign/magicui", url: "https://github.com/magicuidesign/magicui", tweetNote: "Animated landing-page components and effects for design engineers", category: "UI & Motion Components", description: "Copy-paste shadcn-compatible landing page effects (bento grids, marquees, animated beams, meteors) built with React, Tailwind and Motion.", stars: 24172, forks: 1750, language: "TypeScript", license: "MIT", homepage: "https://magicui.design", topics: ["magic-ui", "landing-page", "shadcn-ui", "bento-grid", "tailwindcss"], updatedAt: "2026-12-11" },
+      { index: 62, bonus: true, local: false, title: "21st.dev", slug: "serafimcloud/21st", url: "https://github.com/serafimcloud/21st", tweetNote: "npm for design engineers — 12,000+ React & Tailwind UI registry", category: "UI & Motion Components", description: "Live cloud marketplace and CLI/MCP registry of 12,000+ community React, Tailwind and shadcn/ui components, blocks and themes (use live site 21st.dev).", stars: 5661, forks: 410, language: "TypeScript", license: "MIT (repo) / Cloud Registry", homepage: "https://21st.dev", topics: ["component-registry", "shadcn-ui", "marketplace", "tailwindcss"], updatedAt: "2025-05-28" },
+      { index: 63, bonus: true, local: true, title: "Gemini DemoLab", slug: "google-gemini/demolab", url: "https://github.com/google-gemini/demolab", tweetNote: "gemini-frontend-design, nano-banana-parallax & deep-research skills", category: "AI Taste & Quality", description: "Official Gemini-team agent skills benchmarked on Gemini 4: gemini-frontend-design, nano-banana-parallax (4K 2.5D parallax), and deep-research.", stars: 7442, forks: 473, language: "Markdown / Skills", license: "Apache-2.0", homepage: "https://github.com/google-gemini/demolab", topics: ["agent-skills", "gemini", "frontend-design", "parallax", "deep-research"], updatedAt: "2026-12-08" },
+      { index: 64, bonus: true, local: true, title: "DESIGN.md", slug: "google-labs-code/design.md", url: "https://github.com/google-labs-code/design.md", tweetNote: "Brand design guidelines & Atmospheric Glass templates for agents", category: "AI Taste & Quality", description: "Machine-readable YAML design tokens + Markdown rationale spec with @google/design.md CLI linter for WCAG contrast and token validation.", stars: 29927, forks: 2402, language: "Markdown / Skills", license: "Apache-2.0", homepage: "https://github.com/google-labs-code/design.md", topics: ["design-system", "design-tokens", "wcag", "agent-skills", "glassmorphism"], updatedAt: "2026-12-10" },
+      { index: 65, bonus: true, local: true, title: "Stitch Design Skills", slug: "google-labs-code/stitch-skills", url: "https://github.com/google-labs-code/stitch-skills", tweetNote: "extract-design-md & enhance-prompt skills for Google Stitch MCP", category: "AI Taste & Quality", description: "Official Google Stitch agent skills (extract-design-md, enhance-prompt) with native Antigravity MCP support.", stars: 17879, forks: 1811, language: "Markdown / Skills", license: "Apache-2.0", homepage: "https://stitch.withgoogle.com", topics: ["agent-skills", "stitch", "design-md", "mcp", "ui-design"], updatedAt: "2026-12-12" },
+      { index: 66, bonus: true, local: true, title: "Modern Web Guidance", slug: "GoogleChrome/modern-web-guidance", url: "https://github.com/GoogleChrome/modern-web-guidance", tweetNote: "Modern CSS scroll animations, View Transitions & baseline web APIs", category: "UI & Motion Components", description: "Agent skills by Chrome, Edge, Firefox & MDN steering agents toward modern CSS scroll animations, View Transitions, and top-layer popovers.", stars: 30332, forks: 1350, language: "Markdown / Skills", license: "Apache-2.0", homepage: "https://developer.chrome.com/docs/modern-web-guidance", topics: ["css", "view-transitions", "scroll-animations", "web-platform", "agent-skills"], updatedAt: "2026-12-07" },
+      { index: 67, bonus: true, local: true, title: "Chrome DevTools MCP", slug: "ChromeDevTools/chrome-devtools-mcp", url: "https://github.com/ChromeDevTools/chrome-devtools-mcp", tweetNote: "a11y-debugging, live browser inspection & performance analysis", category: "AI Taste & Quality", description: "Official Chrome DevTools MCP server, CLI, and a11y-debugging skill for contrast, tap targets, keyboard navigation, and runtime performance audits.", stars: 63459, forks: 5164, language: "TypeScript", license: "Apache-2.0", homepage: "https://github.com/ChromeDevTools/chrome-devtools-mcp", topics: ["mcp", "chrome-devtools", "a11y", "debugging", "performance"], updatedAt: "2026-12-11" },
+      { index: 68, bonus: true, local: true, title: "img2threejs", slug: "img2threejs/img2threejs", url: "https://github.com/img2threejs/img2threejs", tweetNote: "Reconstruct reference images directly into editable, procedural Three.js code", category: "3D Scenes & Breakdowns", description: "Agent skill & Python quality-gated pipeline that rebuilds reference images as animation-ready procedural Three.js code (hierarchies, pivots, materials) or cleaned GLB meshes.", stars: 23130, forks: 1960, language: "Python", license: "Apache-2.0", homepage: "https://img2threejs.io", topics: ["threejs", "image-to-3d", "procedural-3d", "agent-skills", "gamedev"], updatedAt: "2026-12-10" },
+      { index: 69, bonus: true, local: true, title: "C++ 3D Styles", slug: "petergpt/cpp-3d-styles", url: "https://github.com/petergpt/cpp-3d-styles", tweetNote: "630 re-usable C++20 3D animation styles & Code-to-Video agent skill", category: "Video & Render Pipeline", description: "630 working C++20 3D scene recipes + SQLite lookup CLI (styles.py) and code-to-video-cpp agent skill for rendering deterministic 3D films or porting shader looks.", stars: 396, forks: 41, language: "C++", license: "None listed", homepage: "https://cpp-3d-styles.petergostev.chatgpt.site/", topics: ["cpp", "3d-styles", "code-to-video", "agent-skills", "procedural", "raytracing"], updatedAt: "2026-12-12" },
+      { index: 70, bonus: true, local: true, localDir: "scenario-blender-plugin", title: "Scenario for Blender", slug: "scenario-labs/blender-plugin", url: "https://github.com/scenario-labs/blender-plugin", tweetNote: "Blender 5.0+ AI viewport generator + headless/GUI local MCP server", category: "Blender & AI Agents", description: "Blender 5.0+ extension with local HTTP/headless MCP server (port 9876—note conflict with mcp-for-blender), scene blockout, and Scenario Cloud API generation (requires paid credits).", stars: 1996, forks: 208, language: "Python", license: "GPL-3.0", homepage: "https://blender.scenario.com/", topics: ["blender-addon", "blender-5", "mcp", "headless", "scenario"], updatedAt: "2026-12-11" }
+    ];
+
+    // State
+    const STORAGE_KEY = "promptz_3d_studio_bookmarks_v1";
+    const THEME_KEY = "promptz_3d_studio_theme_v1";
+
+    let state = {
+      search: "",
+      category: "all",
+      language: "all",
+      sort: "order",
+      view: "grid",
+      onlyBookmarked: false,
+      includeBonus: true,
+      bookmarks: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"))
+    };
+
+    // Elements
+    const catalogEl = document.getElementById("catalogContainer");
+    const searchInput = document.getElementById("searchInput");
+    const langFilter = document.getElementById("langFilter");
+    const sortSelect = document.getElementById("sortSelect");
+    const topFilterChips = document.getElementById("topFilterChips");
+    const sidebarCategories = document.getElementById("sidebarCategories");
+    const quickJumpList = document.getElementById("quickJumpList");
+    const resultsSummary = document.getElementById("resultsSummary");
+    const includeBonusToggle = document.getElementById("includeBonusToggle");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const stackCountEl = document.getElementById("stackCount");
+    const statBookmarkedEl = document.getElementById("statBookmarked");
+    const toastEl = document.getElementById("toast");
+
+    // Helpers
+    function formatNum(n) {
+      if (n >= 1000) return (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "") + "k";
+      return String(n);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(label);
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.bookmarks]));
+      updateStackCounters();
+    }
+
+    function updateStackCounters() {
+      stackCountEl.textContent = state.bookmarks.size;
+      statBookmarkedEl.textContent = state.bookmarks.size;
+    }
+
+    function getActivePool() {
+      return REPOS.filter(r => state.includeBonus || !r.bonus);
+    }
+
+    function getFilteredRepos() {
+      const q = state.search.trim().toLowerCase();
+      let list = getActivePool().filter(r => {
+        if (state.onlyBookmarked && !state.bookmarks.has(r.slug)) return false;
+        if (state.category !== "all" && r.category !== state.category) return false;
+        if (state.language !== "all" && r.language !== state.language) return false;
+        if (q) {
+          const hay = [r.title, r.slug, r.tweetNote, r.description, r.category, r.language, ...(r.topics || [])]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      list = [...list];
+      switch (state.sort) {
+        case "stars-desc": list.sort((a, b) => b.stars - a.stars); break;
+        case "stars-asc":  list.sort((a, b) => a.stars - b.stars); break;
+        case "updated":    list.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)); break;
+        case "name":       list.sort((a, b) => a.title.localeCompare(b.title)); break;
+        default:           list.sort((a, b) => a.index - b.index);
+      }
+      return list;
+    }
+
+    function initStaticStats() {
+      const totalStars = REPOS.reduce((s, r) => s + r.stars, 0);
+      const langs = [...new Set(REPOS.map(r => r.language))];
+      document.getElementById("statRepoCount").textContent = String(REPOS.length);
+      document.getElementById("statTotalStars").textContent = formatNum(totalStars) + "+";
+      document.getElementById("statLangCount").textContent = String(langs.length);
+
+      // Populate language dropdown
+      langs.sort().forEach(lang => {
+        const opt = document.createElement("option");
+        opt.value = lang;
+        opt.textContent = lang;
+        langFilter.appendChild(opt);
+      });
+    }
+
+    function renderNavigation() {
+      const pool = getActivePool();
+      const categories = Object.keys(CATEGORY_META).filter(c => pool.some(r => r.category === c));
+
+      // Sidebar category nav
+      const sideItems = [
+        { key: "all", label: "All Repositories", count: pool.length },
+        { key: "__bookmarked__", label: "★ Saved Stack", count: state.bookmarks.size },
+        ...categories.map(cat => ({
+          key: cat,
+          label: CATEGORY_META[cat].short,
+          count: pool.filter(r => r.category === cat).length
+        }))
+      ];
+
+      sidebarCategories.innerHTML = sideItems.map(item => {
+        const isActive = item.key === "__bookmarked__"
+          ? state.onlyBookmarked
+          : (!state.onlyBookmarked && state.category === item.key);
+        return `
+          <button class="side-btn ${isActive ? "active" : ""}" data-side-cat="${escapeHtml(item.key)}">
+            <span>${escapeHtml(item.label)}</span>
+            <span class="side-count">${item.count}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Top filter chips
+      topFilterChips.innerHTML = `
+        <button class="chip ${!state.onlyBookmarked && state.category === "all" ? "active" : ""}" data-chip-cat="all">
+          All (${pool.length})
+        </button>
+        ${categories.map(cat => {
+          const meta = CATEGORY_META[cat];
+          const cnt = pool.filter(r => r.category === cat).length;
+          const active = !state.onlyBookmarked && state.category === cat;
+          return `
+            <button class="chip ${active ? "active" : ""}" data-chip-cat="${escapeHtml(cat)}">
+              <span class="chip-dot" style="background:${meta.color}"></span>
+              ${escapeHtml(cat)} (${cnt})
+            </button>
+          `;
+        }).join("")}
+      `;
+
+      // Pipeline bar active state
+      document.querySelectorAll(".pipe-step").forEach(btn => {
+        btn.classList.toggle("active", !state.onlyBookmarked && state.category === btn.dataset.cat);
+      });
+
+      // Quick jump list
+      quickJumpList.innerHTML = pool.map(r => `
+        <a class="quick-item" href="#repo-${r.index}" data-jump="${r.index}">
+          <span class="quick-num">${r.bonus ? "+1" : String(r.index).padStart(2, "0")}</span>
+          <span class="quick-name">${escapeHtml(r.title)}</span>
+        </a>
+      `).join("");
+    }
+
+    function renderCard(r) {
+      const meta = CATEGORY_META[r.category] || { color: "#818cf8", bg: "rgba(129,140,248,0.14)" };
+      const langColor = LANG_COLORS[r.language] || "#94a3b8";
+      const isBookmarked = state.bookmarks.has(r.slug);
+      const cloneCmd = `git clone ${r.url}.git`;
+      const folderName = r.localDir || r.slug.split("/")[1];
+      const isLocal = r.local !== undefined ? r.local : !r.bonus;
+      const localRel = `./repos/${folderName}/`;
+      const localWinPath = `c:\\Users\\Karim-Walaa\\Gravity tools\\repos\\${folderName}`;
+
+      return `
+        <article class="repo-card ${isBookmarked ? "bookmarked" : ""}" id="repo-${r.index}">
+          <div class="card-head">
+            <div class="card-id-row">
+              <span class="repo-index">${r.bonus ? "BONUS" : "#" + String(r.index).padStart(2, "0")}</span>
+              <span class="cat-tag" style="background:${meta.bg}; color:${meta.color}; border-color:${meta.color}40;">
+                ${escapeHtml(r.category)}
+              </span>
+              ${isLocal ? `<span class="local-badge" title="Pulled locally at ${escapeHtml(localWinPath)}">&#10003; Local</span>` : ""}
+            </div>
+            <button class="bookmark-btn ${isBookmarked ? "active" : ""}" data-bookmark="${escapeHtml(r.slug)}" title="${isBookmarked ? "Remove from stack" : "Save to My Stack"}" aria-label="Bookmark ${escapeHtml(r.title)}">
+              ${isBookmarked ? "&#9733;" : "&#9734;"}
+            </button>
+          </div>
+
+          <h3 class="repo-title">
+            <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>
+          </h3>
+          <div class="repo-slug">${escapeHtml(r.slug)}${isLocal ? ` &middot; repos/${escapeHtml(folderName)}` : ""}</div>
+
+          <div class="tweet-quote">&ldquo;${escapeHtml(r.tweetNote)}&rdquo;</div>
+          <p class="repo-desc">${escapeHtml(r.description)}</p>
+
+          <div class="topic-row">
+            ${(r.topics || []).slice(0, 6).map(t => `<button class="topic-pill" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}
+          </div>
+
+          <div class="meta-bar">
+            <span class="meta-item" title="GitHub Stars">&#9733; ${formatNum(r.stars)}</span>
+            <span class="meta-item" title="Forks">&#9906; ${formatNum(r.forks)}</span>
+            <span class="meta-item" title="Primary Language">
+              <span class="lang-dot" style="background:${langColor}"></span>
+              ${escapeHtml(r.language)}
+            </span>
+            <span class="meta-item" title="License">${escapeHtml(r.license)}</span>
+          </div>
+
+          <div class="card-actions">
+            <a class="act-btn gh" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">GitHub &#8599;</a>
+            ${isLocal ? `<a class="act-btn" href="${escapeHtml(localRel)}" target="_blank" title="Open local folder repos/${escapeHtml(folderName)}">Local Folder</a>` : ""}
+            ${r.homepage ? `<a class="act-btn" href="${escapeHtml(r.homepage)}" target="_blank" rel="noopener">Docs &#8599;</a>` : ""}
+            ${isLocal
+              ? `<button class="act-btn" data-copy-path="${escapeHtml(localWinPath)}" title="Copy local Windows folder path">Copy Path</button>`
+              : `<button class="act-btn" data-copy="${escapeHtml(cloneCmd)}" title="Copy git clone command">Copy Clone</button>`}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTable(list) {
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Repository</th>
+                <th>Stage / Category</th>
+                <th>Tweet Summary</th>
+                <th>Language</th>
+                <th>Stars</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(r => {
+                const meta = CATEGORY_META[r.category];
+                const langColor = LANG_COLORS[r.language] || "#94a3b8";
+                const isBookmarked = state.bookmarks.has(r.slug);
+                const folderName = r.localDir || r.slug.split("/")[1];
+                const isLocal = r.local !== undefined ? r.local : !r.bonus;
+                return `
+                  <tr id="repo-${r.index}">
+                    <td><span class="repo-index">${r.bonus ? "+" + String(r.index) : String(r.index).padStart(2, "0")}</span></td>
+                    <td>
+                      <div class="td-title"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a></div>
+                      <div class="td-slug">${escapeHtml(r.slug)}</div>
+                    </td>
+                    <td>
+                      <span class="cat-tag" style="background:${meta.bg}; color:${meta.color};">${escapeHtml(meta.short)}</span>
+                    </td>
+                    <td style="max-width:300px;">${escapeHtml(r.tweetNote)}</td>
+                    <td style="white-space:nowrap;">
+                      <span class="lang-dot" style="background:${langColor}; margin-right:5px;"></span>${escapeHtml(r.language)}
+                    </td>
+                    <td style="font-family:var(--font-mono); white-space:nowrap;">&#9733; ${formatNum(r.stars)}</td>
+                    <td style="white-space:nowrap;">
+                      <div style="display:flex; gap:5px; align-items:center;">
+                        <a class="icon-btn primary" style="padding:5px 9px; font-size:12px;" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">GitHub</a>
+                        ${isLocal ? `<a class="icon-btn" style="padding:5px 8px; font-size:12px;" href="./repos/${escapeHtml(folderName)}/" target="_blank">Local</a>` : `<button class="icon-btn" style="padding:5px 8px; font-size:12px;" data-copy="git clone ${escapeHtml(r.url)}.git">Clone</button>`}
+                        <button class="bookmark-btn ${isBookmarked ? "active" : ""}" style="width:28px; height:28px;" data-bookmark="${escapeHtml(r.slug)}">${isBookmarked ? "&#9733;" : "&#9734;"}</button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      const list = getFilteredRepos();
+      const poolLen = getActivePool().length;
+      const hasActiveFilters = state.search || state.category !== "all" || state.language !== "all" || state.onlyBookmarked;
+
+      resultsSummary.textContent = `Showing ${list.length} of ${poolLen} repositories` +
+        (state.onlyBookmarked ? " (Saved Stack)" : "") +
+        (state.category !== "all" ? ` in ${state.category}` : "");
+      resetFiltersBtn.style.display = hasActiveFilters ? "inline-flex" : "none";
+
+      if (list.length === 0) {
+        catalogEl.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:16px; font-weight:600; color:var(--text); margin:0 0 6px;">No repositories match your current filter.</p>
+            <p style="margin:0 0 14px;">Try clearing your search query or switching back to all categories.</p>
+            <button class="icon-btn primary" id="emptyResetBtn">Show All Repositories</button>
+          </div>
+        `;
+        document.getElementById("emptyResetBtn").addEventListener("click", resetFilters);
+        return;
+      }
+
+      if (state.view === "table") {
+        catalogEl.innerHTML = renderTable(list);
+      } else if (state.view === "pipeline") {
+        const grouped = new Map();
+        list.forEach(r => {
+          if (!grouped.has(r.category)) grouped.set(r.category, []);
+          grouped.get(r.category).push(r);
+        });
+        catalogEl.innerHTML = [...grouped.entries()].map(([cat, items]) => {
+          const meta = CATEGORY_META[cat];
+          return `
+            <div class="stage-group">
+              <div class="stage-heading">
+                <span class="chip-dot" style="width:10px; height:10px; background:${meta.color}"></span>
+                <h2>${escapeHtml(cat)}</h2>
+                <span class="stage-badge">${items.length} repo${items.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="repo-grid">${items.map(renderCard).join("")}</div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        catalogEl.innerHTML = `<div class="repo-grid">${list.map(renderCard).join("")}</div>`;
+      }
+    }
+
+    function renderAll() {
+      updateStackCounters();
+      renderNavigation();
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      state.search = "";
+      state.category = "all";
+      state.language = "all";
+      state.onlyBookmarked = false;
+      searchInput.value = "";
+      langFilter.value = "all";
+      renderAll();
+    }
+
+    function selectCategory(cat) {
+      if (cat === "__bookmarked__") {
+        state.onlyBookmarked = !state.onlyBookmarked;
+        if (state.onlyBookmarked) state.category = "all";
+      } else {
+        state.onlyBookmarked = false;
+        state.category = (state.category === cat && cat !== "all") ? "all" : cat;
+      }
+      renderAll();
+    }
+
+    // Event Delegation
+    document.addEventListener("click", (e) => {
+      const sideCat = e.target.closest("[data-side-cat]");
+      if (sideCat) {
+        selectCategory(sideCat.dataset.sideCat);
+        return;
+      }
+
+      const chipCat = e.target.closest("[data-chip-cat]");
+      if (chipCat) {
+        state.onlyBookmarked = false;
+        state.category = chipCat.dataset.chipCat;
+        renderAll();
+        return;
+      }
+
+      const pipeBtn = e.target.closest(".pipe-step");
+      if (pipeBtn) {
+        selectCategory(pipeBtn.dataset.cat);
+        return;
+      }
+
+      const viewBtn = e.target.closest("[data-view]");
+      if (viewBtn) {
+        state.view = viewBtn.dataset.view;
+        document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b === viewBtn));
+        renderCatalog();
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy, "Copied git clone command!");
+        return;
+      }
+
+      const copyPathBtn = e.target.closest("[data-copy-path]");
+      if (copyPathBtn) {
+        copyText(copyPathBtn.dataset.copyPath, "Copied local folder path!");
+        return;
+      }
+
+      const bmBtn = e.target.closest("[data-bookmark]");
+      if (bmBtn) {
+        const slug = bmBtn.dataset.bookmark;
+        if (state.bookmarks.has(slug)) {
+          state.bookmarks.delete(slug);
+          showToast("Removed from your stack");
+        } else {
+          state.bookmarks.add(slug);
+          showToast("Saved to your stack ★");
+        }
+        saveBookmarks();
+        renderAll();
+        return;
+      }
+
+      const topicBtn = e.target.closest("[data-topic]");
+      if (topicBtn) {
+        state.search = topicBtn.dataset.topic;
+        searchInput.value = state.search;
+        renderCatalog();
+        return;
+      }
+
+      const jumpLink = e.target.closest("[data-jump]");
+      if (jumpLink) {
+        // Ensure card is visible before scrolling
+        if (state.category !== "all" || state.search || state.language !== "all" || state.onlyBookmarked) {
+          resetFilters();
+        }
+        const target = document.getElementById("repo-" + jumpLink.dataset.jump);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.style.boxShadow = "0 0 0 2px var(--accent)";
+          setTimeout(() => { target.style.boxShadow = ""; }, 1200);
+        }
+      }
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+
+    langFilter.addEventListener("change", (e) => {
+      state.language = e.target.value;
+      renderCatalog();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderCatalog();
+    });
+
+    includeBonusToggle.addEventListener("change", (e) => {
+      state.includeBonus = e.target.checked;
+      if (!state.includeBonus && state.category === "Quoted Guide Bonus") {
+        state.category = "all";
+      }
+      renderAll();
+    });
+
+    resetFiltersBtn.addEventListener("click", resetFilters);
+
+    document.getElementById("copyAllCloneBtn").addEventListener("click", () => {
+      const visible = getFilteredRepos();
+      if (!visible.length) return showToast("No visible repos to copy");
+      const script = visible.map(r => `git clone ${r.url}.git`).join("\n");
+      copyText(script, `Copied ${visible.length} git clone commands!`);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === "Escape") {
+        if (stackModal.classList.contains("open")) {
+          stackModal.classList.remove("open");
+        } else if (document.activeElement === searchInput) {
+          searchInput.value = "";
+          state.search = "";
+          searchInput.blur();
+          renderCatalog();
+        }
+      }
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      themeIcon.innerHTML = t === "dark" ? "&#9788; Light" : "&#9790; Dark";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    themeToggle.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    // Stack Modal
+    const stackModal = document.getElementById("stackModal");
+    const stackOutput = document.getElementById("stackOutput");
+    const stackModalDesc = document.getElementById("stackModalDesc");
+
+    function getBookmarkedRepos() {
+      return REPOS.filter(r => state.bookmarks.has(r.slug));
+    }
+
+    function refreshStackModal() {
+      const saved = getBookmarkedRepos();
+      if (!saved.length) {
+        stackModalDesc.textContent = "No repos saved yet. Click the ☆ icon on any repo card to add it to your personal 3D studio stack.";
+        stackOutput.textContent = "# Your git clone commands will appear here once you bookmark repos.";
+        return;
+      }
+      stackModalDesc.textContent = `${saved.length} repo${saved.length === 1 ? "" : "s"} saved in your stack (persisted locally in your browser).`;
+      stackOutput.textContent = saved.map(r => `git clone ${r.url}.git`).join("\n");
+    }
+
+    document.getElementById("openStackBtn").addEventListener("click", () => {
+      refreshStackModal();
+      stackModal.classList.add("open");
+    });
+
+    document.getElementById("closeStackModal").addEventListener("click", () => {
+      stackModal.classList.remove("open");
+    });
+
+    stackModal.addEventListener("click", (e) => {
+      if (e.target === stackModal) stackModal.classList.remove("open");
+    });
+
+    document.getElementById("copyStackBash").addEventListener("click", () => {
+      const saved = getBookmarkedRepos();
+      if (!saved.length) return showToast("Bookmark at least one repo first");
+      copyText(saved.map(r => `git clone ${r.url}.git`).join("\n"), "Copied stack git clone script!");
+    });
+
+    document.getElementById("copyStackMd").addEventListener("click", () => {
+      const saved = getBookmarkedRepos();
+      if (!saved.length) return showToast("Bookmark at least one repo first");
+      const md = saved.map(r => `- [${r.title}](${r.url}) (\`${r.slug}\`) — ${r.tweetNote}`).join("\n");
+      stackOutput.textContent = md;
+      copyText(md, "Copied stack as Markdown!");
+    });
+
+    document.getElementById("clearStackBtn").addEventListener("click", () => {
+      state.bookmarks.clear();
+      saveBookmarks();
+      refreshStackModal();
+      renderAll();
+      showToast("Cleared saved stack");
+    });
+
+    // Boot
+    initStaticStats();
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Regenerable dependencies and build/runtime caches
+**/node_modules/
+**/.next/
+**/__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# Oversized third-party repo .zip archives (~2 GB, includes files > 100 MB GitHub Git limit)
+# Cataloged in "Medical simulation app/repositories/REPOSITORY-INDEX.md" and uploaded via GitHub Releases
+Medical simulation app/repositories/archives/

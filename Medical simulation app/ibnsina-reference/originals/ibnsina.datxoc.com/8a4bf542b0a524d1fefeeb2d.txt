@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# The 3D model files are data for the app, not pages.
+Disallow: /models/
+
+Sitemap: https://ibnsina.datxoc.com/sitemap.xml

@@ -1,0 +1,216 @@
+[submodule "impact-seg/IMPACTSeg"]
+	path = impact-seg/IMPACTSeg
+	url = https://github.com/HEMONCedric/IMPACTSeg.git
+[submodule "impact-seg/KonfAI"]
+	path = impact-seg/KonfAI
+	url = https://github.com/fideus-labs/KonfAI.git
+[submodule "impact-seg/SlicerImpactSeg"]
+	path = impact-seg/SlicerImpactSeg
+	url = https://github.com/vboussot/SlicerImpactSeg.git
+[submodule "impact-seg/SlicerKonfAI"]
+	path = impact-seg/SlicerKonfAI
+	url = https://github.com/vboussot/SlicerKonfAI.git
+[submodule "repos/affectui"]
+	path = repos/affectui
+	url = https://github.com/flohoeller/affectui
+[submodule "repos/anatomy"]
+	path = repos/anatomy
+	url = https://github.com/wheresryan22/anatomy.git
+[submodule "repos/animate-ui"]
+	path = repos/animate-ui
+	url = https://github.com/imskyleen/animate-ui
+[submodule "repos/awesome-cc0"]
+	path = repos/awesome-cc0
+	url = https://github.com/madjin/awesome-cc0
+[submodule "repos/Babylon.js"]
+	path = repos/Babylon.js
+	url = https://github.com/BabylonJS/Babylon.js.git
+[submodule "repos/blender"]
+	path = repos/blender
+	url = https://github.com/blender/blender.git
+[submodule "repos/blender-animation-retargeting"]
+	path = repos/blender-animation-retargeting
+	url = https://github.com/Mwni/blender-animation-retargeting
+[submodule "repos/Blender-BakeLab2"]
+	path = repos/Blender-BakeLab2
+	url = https://github.com/specoolar/Blender-BakeLab2
+[submodule "repos/blender-skills"]
+	path = repos/blender-skills
+	url = https://github.com/EL4CTEO/blender-skills.git
+[submodule "repos/blender-wiggle-2"]
+	path = repos/blender-wiggle-2
+	url = https://github.com/shteeve3d/blender-wiggle-2
+[submodule "repos/bullet3"]
+	path = repos/bullet3
+	url = https://github.com/bulletphysics/bullet3
+[submodule "repos/chrome-devtools-mcp"]
+	path = repos/chrome-devtools-mcp
+	url = https://github.com/ChromeDevTools/chrome-devtools-mcp
+[submodule "repos/cinematic-skill"]
+	path = repos/cinematic-skill
+	url = https://github.com/Moh4696/cinematic-skill
+[submodule "repos/claude-video"]
+	path = repos/claude-video
+	url = https://github.com/bradautomates/claude-video
+[submodule "repos/cpp-3d-styles"]
+	path = repos/cpp-3d-styles
+	url = https://github.com/petergpt/cpp-3d-styles
+[submodule "repos/cult-ui"]
+	path = repos/cult-ui
+	url = https://github.com/nolly-studio/cult-ui
+[submodule "repos/demolab"]
+	path = repos/demolab
+	url = https://github.com/google-gemini/demolab
+[submodule "repos/design.md"]
+	path = repos/design.md
+	url = https://github.com/google-labs-code/design.md
+[submodule "repos/FFmpeg"]
+	path = repos/FFmpeg
+	url = https://github.com/FFmpeg/FFmpeg.git
+[submodule "repos/ffmpeg.wasm"]
+	path = repos/ffmpeg.wasm
+	url = https://github.com/ffmpegwasm/ffmpeg.wasm
+[submodule "repos/filament"]
+	path = repos/filament
+	url = https://github.com/google/filament
+[submodule "repos/GameRig"]
+	path = repos/GameRig
+	url = https://github.com/Arminando/GameRig
+[submodule "repos/glTF-Blender-IO"]
+	path = repos/glTF-Blender-IO
+	url = https://github.com/KhronosGroup/glTF-Blender-IO
+[submodule "repos/hallmark"]
+	path = repos/hallmark
+	url = https://github.com/Nutlope/hallmark
+[submodule "repos/hyperframes"]
+	path = repos/hyperframes
+	url = https://github.com/heygen-com/hyperframes.git
+[submodule "repos/img2threejs"]
+	path = repos/img2threejs
+	url = https://github.com/img2threejs/img2threejs
+[submodule "repos/impeccable"]
+	path = repos/impeccable
+	url = https://github.com/pbakaus/impeccable.git
+[submodule "repos/instant-meshes"]
+	path = repos/instant-meshes
+	url = https://github.com/wjakob/instant-meshes
+[submodule "repos/libigl-python-bindings"]
+	path = repos/libigl-python-bindings
+	url = https://github.com/libigl/libigl-python-bindings
+[submodule "repos/Libraries.dev"]
+	path = repos/Libraries.dev
+	url = https://github.com/Jakubantalik/Libraries.dev
+[submodule "repos/line-art-animation"]
+	path = repos/line-art-animation
+	url = https://github.com/JDhruv14/line-art-animation
+[submodule "repos/lygia"]
+	path = repos/lygia
+	url = https://github.com/patriciogonzalezvivo/lygia.git
+[submodule "repos/magicui"]
+	path = repos/magicui
+	url = https://github.com/magicuidesign/magicui
+[submodule "repos/mcp-for-blender"]
+	path = repos/mcp-for-blender
+	url = https://github.com/ahujasid/mcp-for-blender.git
+[submodule "repos/MengTo-Skills"]
+	path = repos/MengTo-Skills
+	url = https://github.com/MengTo/Skills
+[submodule "repos/meshoptimizer"]
+	path = repos/meshoptimizer
+	url = https://github.com/zeux/meshoptimizer
+[submodule "repos/modern-web-guidance"]
+	path = repos/modern-web-guidance
+	url = https://github.com/GoogleChrome/modern-web-guidance
+[submodule "repos/motion-canvas"]
+	path = repos/motion-canvas
+	url = https://github.com/motion-canvas/motion-canvas
+[submodule "repos/motion-primitives"]
+	path = repos/motion-primitives
+	url = https://github.com/ibelick/motion-primitives
+[submodule "repos/p5.js"]
+	path = repos/p5.js
+	url = https://github.com/processing/p5.js
+[submodule "repos/papercraft"]
+	path = repos/papercraft
+	url = https://github.com/xikhar/papercraft.git
+[submodule "repos/pixijs"]
+	path = repos/pixijs
+	url = https://github.com/pixijs/pixijs
+[submodule "repos/planck.js"]
+	path = repos/planck.js
+	url = https://github.com/piqnt/planck.js
+[submodule "repos/PyMeshLab"]
+	path = repos/PyMeshLab
+	url = https://github.com/cnr-isti-vclab/PyMeshLab
+[submodule "repos/react-bits"]
+	path = repos/react-bits
+	url = https://github.com/DavidHDev/react-bits
+[submodule "repos/react-postprocessing"]
+	path = repos/react-postprocessing
+	url = https://github.com/pmndrs/react-postprocessing.git
+[submodule "repos/react-three-fiber"]
+	path = repos/react-three-fiber
+	url = https://github.com/pmndrs/react-three-fiber.git
+[submodule "repos/Real-ESRGAN"]
+	path = repos/Real-ESRGAN
+	url = https://github.com/xinntao/Real-ESRGAN
+[submodule "repos/rea-video"]
+	path = repos/rea-video
+	url = https://github.com/JuneYaooo/rea-video
+[submodule "repos/remotion"]
+	path = repos/remotion
+	url = https://github.com/remotion-dev/remotion.git
+[submodule "repos/RobustSkinWeightsTransferCode"]
+	path = repos/RobustSkinWeightsTransferCode
+	url = https://github.com/rin-23/RobustSkinWeightsTransferCode
+[submodule "repos/rough"]
+	path = repos/rough
+	url = https://github.com/rough-stuff/rough
+[submodule "repos/sakuga-vfx"]
+	path = repos/sakuga-vfx
+	url = https://github.com/finktheartist/sakuga-vfx
+[submodule "repos/scarlet"]
+	path = repos/scarlet
+	url = https://github.com/Forward-Future/scarlet
+[submodule "repos/scenario-blender-plugin"]
+	path = repos/scenario-blender-plugin
+	url = https://github.com/scenario-labs/blender-plugin
+[submodule "repos/shadcn-ui"]
+	path = repos/shadcn-ui
+	url = https://github.com/shadcn-ui/ui
+[submodule "repos/stitch-skills"]
+	path = repos/stitch-skills
+	url = https://github.com/google-labs-code/stitch-skills
+[submodule "repos/taste-skill"]
+	path = repos/taste-skill
+	url = https://github.com/Leonxlnx/taste-skill.git
+[submodule "repos/teardown"]
+	path = repos/teardown
+	url = https://github.com/elvarofficial/teardown.git
+[submodule "repos/three.js"]
+	path = repos/three.js
+	url = https://github.com/mrdoob/three.js.git
+[submodule "repos/three.quarks"]
+	path = repos/three.quarks
+	url = https://github.com/Alchemist0823/three.quarks.git
+[submodule "repos/three-mesh-bvh"]
+	path = repos/three-mesh-bvh
+	url = https://github.com/gkjohnson/three-mesh-bvh
+[submodule "repos/ThreeRT"]
+	path = repos/ThreeRT
+	url = https://github.com/meshy-dev/ThreeRT.git
+[submodule "repos/Tone.js"]
+	path = repos/Tone.js
+	url = https://github.com/Tonejs/Tone.js
+[submodule "repos/trimesh"]
+	path = repos/trimesh
+	url = https://github.com/mikedh/trimesh
+[submodule "repos/video-use"]
+	path = repos/video-use
+	url = https://github.com/browser-use/video-use
+[submodule "repos/WebGL-Fluid-Simulation"]
+	path = repos/WebGL-Fluid-Simulation
+	url = https://github.com/PavelDoGreat/WebGL-Fluid-Simulation
+[submodule "repos/zdog"]
+	path = repos/zdog
+	url = https://github.com/metafizzy/zdog

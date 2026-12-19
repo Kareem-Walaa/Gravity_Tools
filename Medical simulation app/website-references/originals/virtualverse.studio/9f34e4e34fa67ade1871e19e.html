@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>The Loft — ArchViz by Virtual Verse</title>
+    <meta name="description" content="Walk through a two-storey loft in real time — sunset or night, customize the finishes, step inside in VR. An interactive visualization by Virtual Verse." />
+    <link rel="icon" type="image/svg+xml" href="/theloft-experience/favicon.svg" />
+    <meta name="theme-color" content="#16110b" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- The page's ONE address. This app is served from two origins — its own Vercel deployment
+         (where you QA it) and https://virtualverse.studio/theloft-experience (where the studio
+         site proxies it in) — and both return this identical HTML. The canonical is what tells
+         Google the studio URL is the one to index, so the demo's link equity lands on the studio
+         domain instead of splitting across a vercel.app subdomain. -->
+    <link rel="canonical" href="https://virtualverse.studio/theloft-experience" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Virtual Verse" />
+    <meta property="og:title" content="The Loft — an interactive visualization" />
+    <meta property="og:description" content="A two-storey loft you can walk through, relight and refinish, in any browser. Built by Virtual Verse." />
+    <!-- Absolute, and on the production domain: scrapers do not resolve relative URLs, and an
+         og:image pointing at the vercel.app origin would make every share look like it came from
+         somewhere other than the site it links to. -->
+    <meta property="og:url" content="https://virtualverse.studio/theloft-experience" />
+    <meta property="og:image" content="https://virtualverse.studio/theloft-experience/intro/loft-og.jpg" />
+    <meta property="og:image:alt" content="The Loft — a double-height industrial loft at golden hour, rendered in real time." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- The intro poster, fetched before the bundle parses. Browsers skip preloads
+         whose type/media don't match, so non-AVIF or portrait clients waste nothing.
+         (A `?mood=night` visitor preloads sunset needlessly — ~100 KB, accepted.)
+
+         /theloft-experience/ is substituted by Vite with the `base` from vite.config.js. These paths must
+         NOT start with a bare "/" — the app is served from /theloft-experience/, and a root-
+         relative preload would resolve against the studio site's root and 404. -->
+    <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+          imagesrcset="/theloft-experience/intro/loft-sunset-1024.avif 1024w, /theloft-experience/intro/loft-sunset-1600.avif 1600w, /theloft-experience/intro/loft-sunset-2560.avif 2560w"
+          imagesizes="100vw" media="(orientation: landscape)" />
+    <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+          imagesrcset="/theloft-experience/intro/loft-sunset-tall-1290.avif" imagesizes="100vw"
+          media="(orientation: portrait)" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="/theloft-experience/fonts/cormorant-garamond-500-latin.woff2" />
+    <!-- No model preload: which GLB to fetch depends on the quality tier, and that is
+         decided at runtime in config.js. Preloading room.glb here would pull the full
+         desktop model onto phones that then download the mobile one anyway. -->
+
+    <!-- Structured data. The @ids are the studio site's real nodes (src/lib/seo.ts emits
+         /#organization and /#website; app/projects/[slug]/page.tsx emits the #project node for the
+         case study), so this page joins that graph rather than declaring a second, disconnected
+         Organization. It is a static script tag on purpose — a crawler that never runs the WebGL
+         bundle still gets the full description of what this page is. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://virtualverse.studio/theloft-experience#webpage",
+            "url": "https://virtualverse.studio/theloft-experience",
+            "name": "The Loft — an interactive architectural visualization",
+            "description": "Walk through a two-storey loft in real time — sunset or night, customize the finishes, step inside in VR. An interactive visualization by Virtual Verse.",
+            "inLanguage": "en",
+            "primaryImageOfPage": "https://virtualverse.studio/theloft-experience/intro/loft-og.jpg",
+            "isPartOf": { "@id": "https://virtualverse.studio/#website" },
+            "publisher": { "@id": "https://virtualverse.studio/#organization" },
+            "about": { "@id": "https://virtualverse.studio/projects/archviz-walkthrough#project" },
+            "mainEntity": { "@id": "https://virtualverse.studio/theloft-experience#model" }
+          },
+          {
+            "@type": "3DModel",
+            "@id": "https://virtualverse.studio/theloft-experience#model",
+            "name": "The Loft",
+            "description": "A double-height industrial loft rendered in real time in the browser: two lighting moods, live material customization, and a full WebXR walkthrough on Meta Quest, Apple Vision Pro and Pico.",
+            "encodingFormat": "model/gltf-binary",
+            "image": "https://virtualverse.studio/theloft-experience/intro/loft-og.jpg",
+            "creator": { "@id": "https://virtualverse.studio/#organization" },
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://virtualverse.studio/theloft-experience#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://virtualverse.studio" },
+              { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://virtualverse.studio/projects" },
+              { "@type": "ListItem", "position": 3, "name": "ArchViz Walkthrough", "item": "https://virtualverse.studio/projects/archviz-walkthrough" },
+              { "@type": "ListItem", "position": 4, "name": "The Loft", "item": "https://virtualverse.studio/theloft-experience" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/theloft-experience/assets/index-42uW_0Is.js"></script>
+    <link rel="modulepreload" crossorigin href="/theloft-experience/assets/three-BnDOqg2k.js">
+    <link rel="modulepreload" crossorigin href="/theloft-experience/assets/r3f-CCRDKgdj.js">
+    <link rel="stylesheet" crossorigin href="/theloft-experience/assets/index-CEFhBvaL.css">
+  </head>
+  <body>
+    <!-- Boot shell: the intro's composition, painted at document-parse time so the
+         first visit is branded before the React bundle even arrives. Intro.jsx
+         removes #boot the moment it mounts the identical live version. THE CARD'S
+         GEOMETRY AND CONTENT MUST MATCH .intro-card in src/styles.css, and the LQIP
+         string must match src/intro/lqip.js — regenerate it with `node tools/poster.mjs`.
+
+         The card is bottom-anchored, so unlike the old frame-anchored composition a
+         height difference here becomes a visible jump upward at mount. That is why
+         the full card is spelled out below rather than just the wordmark: same
+         children, same paddings, same height. -->
+    <style>
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        background: #16110b;
+        font-family: ui-sans-serif, -apple-system, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+        user-select: none;
+      }
+      #boot img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* scale past the viewport so the blur's soft edge falls off-screen */
+        filter: blur(26px) saturate(1.05);
+        transform: scale(1.08);
+      }
+      #boot .b-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(100deg, rgba(22,17,11,0.9) 0%, rgba(22,17,11,0.62) 34%, rgba(22,17,11,0.12) 64%, rgba(22,17,11,0.42) 100%),
+          linear-gradient(0deg, rgba(22,17,11,0.72), transparent 42%);
+      }
+      #boot .b-card {
+        position: absolute;
+        left: clamp(24px, 7vw, 92px);
+        bottom: clamp(28px, 8vh, 84px);
+        width: min(430px, calc(100vw - 48px));
+        padding: 28px 28px 24px;
+        border: 1px solid rgba(224, 169, 96, 0.26);
+        border-top-color: rgba(224, 169, 96, 0.42);
+        border-radius: 4px;
+        background: linear-gradient(165deg, rgba(58, 39, 23, 0.9), rgba(22, 15, 9, 0.94));
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+        color: #f4e7d8;
+      }
+      #boot .b-brand {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #e0a960;
+        opacity: 0.85;
+      }
+      #boot .b-title {
+        margin: 8px 0 0;
+        font-family: 'Cormorant Garamond', ui-serif, Georgia, 'Times New Roman', serif;
+        font-size: clamp(38px, 5vw, 56px);
+        font-weight: 500;
+        line-height: 0.98;
+      }
+      #boot .b-blurb {
+        margin: 12px 0 0;
+        font-size: 13px;
+        line-height: 1.65;
+        color: rgba(244, 231, 216, 0.62);
+      }
+      #boot .b-vr {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 6px 12px;
+        border: 1px solid rgba(224, 169, 96, 0.34);
+        border-radius: 999px;
+        background: rgba(224, 169, 96, 0.09);
+        color: #e0a960;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        line-height: 15px;
+      }
+      #boot .b-bar {
+        position: relative;
+        margin-top: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: rgba(244, 231, 216, 0.13);
+        overflow: hidden;
+      }
+      #boot .b-bar i {
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #8a5a32, #e0a960);
+        animation: b-sweep 1.2s ease-in-out infinite;
+      }
+      #boot .b-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 9px;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #b5a08a;
+      }
+      #boot .b-btn {
+        margin-top: 18px;
+        padding: 14px 22px;
+        border: 1px solid rgba(244, 231, 216, 0.09);
+        border-radius: 3px;
+        background: rgba(30, 22, 14, 0.66);
+        color: rgba(244, 231, 216, 0.38);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-align: center;
+        /* Matches the pinned line-height on .intro-enter — both sides are 14px
+           explicitly so neither depends on whether the webfont has landed. */
+        line-height: 14px;
+      }
+      #boot .b-studio-who { display: block; }
+      #boot .b-studio-name { font-weight: 500; color: rgba(244, 231, 216, 0.74); }
+      #boot .b-studio {
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(244, 231, 216, 0.1);
+        font-size: 11.5px;
+        line-height: 1.7;
+        color: rgba(244, 231, 216, 0.58);
+      }
+      @keyframes b-sweep {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(280%); }
+      }
+      @media (orientation: portrait) {
+        #boot .b-scrim {
+          background: linear-gradient(0deg, rgba(22,17,11,0.92) 0%, rgba(22,17,11,0.7) 26%, rgba(22,17,11,0.1) 60%, rgba(22,17,11,0.34) 100%);
+        }
+        #boot .b-card {
+          left: 14px;
+          right: 14px;
+          bottom: max(14px, env(safe-area-inset-bottom));
+          width: auto;
+          padding: 22px 20px 20px;
+        }
+        #boot .b-blurb { display: none; }
+        #boot .b-title { font-size: clamp(34px, 11vw, 46px); }
+        #boot .b-vr { margin-top: 14px; }
+        #boot .b-studio { margin-top: 15px; padding-top: 13px; }
+      }
+      @media (orientation: landscape) and (max-height: 520px) {
+        #boot .b-card {
+          left: 18px;
+          bottom: 18px;
+          width: min(380px, calc(100vw - 36px));
+          padding: 18px 20px 16px;
+        }
+        #boot .b-blurb, #boot .b-studio-who { display: none; }
+        #boot .b-studio { margin-top: 14px; padding-top: 12px; }
+        #boot .b-title { font-size: 34px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .b-bar i { animation: none; width: 18%; }
+      }
+    </style>
+    <div id="boot" aria-hidden="true">
+      <img src="data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBACdASoYAA4APulep00pJSOiMAgBIB0JZgCdAYx25v5JXztqLshQsADONnUJ42Q0Cq71Xeu2ubaFJrOYlF7C3msAMym5lXSaPH+0WiyKucfzkjlb8omeHKBJ/jMF8gjkXrYJuy7DbeC/O5i9wyxaE3Q/d6XBAvkXlCm1g7R99mx84v+dO4br0Ece/xMX0Le6UIMph7V2jIwpcWOAAA==" alt="" />
+      <div class="b-scrim"></div>
+      <div class="b-card">
+        <div class="b-brand">Virtual&nbsp;Verse</div>
+        <div class="b-title">The Loft</div>
+        <div class="b-blurb">A double-height industrial loft at golden hour. Walk it, change the light, swap the finishes.</div>
+        <div class="b-vr">Works in VR — any headset</div>
+        <div class="b-bar"><i></i></div>
+        <div class="b-meta"><span>Preparing the loft</span><span>0%</span></div>
+        <div class="b-btn">Enter the loft</div>
+        <div class="b-studio"><span class="b-studio-who"><span class="b-studio-name">Virtual Verse</span> — a studio building immersive worlds.</span>Ready to build one? Reach out to us</div>
+      </div>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>

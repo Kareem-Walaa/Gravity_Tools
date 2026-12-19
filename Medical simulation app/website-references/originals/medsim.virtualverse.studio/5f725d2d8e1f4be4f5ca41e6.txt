@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /en/o/
+Disallow: /ar/o/
+Disallow: /en/admin
+Disallow: /ar/admin
+
+Sitemap: https://medsim.virtualverse.studio/sitemap.xml

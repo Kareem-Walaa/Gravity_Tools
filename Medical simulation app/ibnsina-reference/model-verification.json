@@ -1,0 +1,218 @@
+{
+  "catalogs": [
+    {
+      "url": "https://ibnsina.datxoc.com/models/atlas-intro.json",
+      "parts": 300,
+      "chunks": 3
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/atlas-female-extra.json",
+      "parts": 2164,
+      "chunks": 13
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/atlas-male-extra.json",
+      "parts": 1164,
+      "chunks": 5
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/atlas-female.json",
+      "parts": 888,
+      "chunks": 10
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/atlas.json",
+      "parts": 2234,
+      "chunks": 15
+    }
+  ],
+  "binary_references_checked": 138,
+  "gaps": [],
+  "unavailable_variants": [
+    {
+      "url": "https://ibnsina.datxoc.com/models/intro-0.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/intro-1.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/intro-2.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-0.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-1.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-2.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-3.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-sa-0.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-sa-1.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-sa-2.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-4.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-5.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-6.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-7.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-8.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-extra-sa-3.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-extra-sa-0.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-extra-sa-1.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-extra-sa-2.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-extra-sa-3.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-extra-sa-4.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-0.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-1.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-2.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-3.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-4.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-5.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-6.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-7.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-8.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/female-9.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-0.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-1.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-2.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-3.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-4.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-5.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-6.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-7.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-8.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-9.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-10.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-11.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-12.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-13.bin",
+      "issue": "not saved"
+    },
+    {
+      "url": "https://ibnsina.datxoc.com/models/body-14.bin",
+      "issue": "not saved"
+    }
+  ],
+  "visual_webgl_test": "Not performed"
+}

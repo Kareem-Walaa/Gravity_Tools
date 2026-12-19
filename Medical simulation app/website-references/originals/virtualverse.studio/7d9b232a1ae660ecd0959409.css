@@ -1,0 +1,123 @@
+/* Loaded only by NoScriptFallback. Present the existing SSR content in normal flow. */
+html, body { overflow: auto !important; touch-action: auto !important; }
+*, *::before, *::after { animation: none !important; transition: none !important; }
+
+/* These controls need client state; native links and the email route remain available. */
+.intro-veil, .vv-canvas, .verse-warp, .verse-toggle, .sound-toggle,
+.book-consult, .book-nav, .dot-nav, .scroll-hint, .pmodal, .pall-chip,
+.blg-controls, .trail-nav, .channel-nav, .chan-dots, .beacon-hit,
+.book-consult__form, .contact-page__close,
+.project-stage button, .content button.seal-cta, .pall-cta,
+.valley:not(.project) #flight, #loop, #handoff, #dive {
+  display: none !important;
+}
+
+.no-script-nav {
+  padding: 24px clamp(20px, 5vw, 64px);
+  border-bottom: 1px solid #344557;
+  background: #070b14;
+  color: #eaf6ff;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+.no-script-nav__brand { font-weight: 700; font-size: 20px; }
+.no-script-nav nav { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0; }
+.no-script-nav a { color: #6ff4ff; text-decoration: underline; text-underline-offset: 4px; }
+.no-script-nav p { max-width: 70ch; }
+
+.content .section {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 40px clamp(20px, 5vw, 64px) !important;
+}
+.content .section > .stage {
+  position: static !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  gap: 24px;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+.content .spatial-stage, .content .spatial-slab, .content .seal-stage,
+.content .srv-reveal, .content .contact-head, .content .channels,
+.content .bc-anim, .content .contact-page__channels {
+  position: static !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+  pointer-events: auto !important;
+}
+.content .spatial-slab a, .content .seal-stage a { pointer-events: auto !important; }
+.content .section h1 { font-size: clamp(32px, 6vw, 64px) !important; }
+.content .section h2 { font-size: clamp(26px, 4vw, 42px) !important; }
+.content .section .sub { max-width: 70ch; font-size: 17px !important; }
+.content .back-home { position: static !important; }
+
+/* Cards normally positioned by the canvas become a complete, readable list. */
+.content .svc-stage, .content .project-stage {
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 1100px;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+.content .svc-stage { display: block !important; }
+.content .svc-viewport {
+  display: block !important;
+  height: auto !important;
+  overflow: visible !important;
+  perspective: none !important;
+}
+.content .svc-rail {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+  transform: none !important;
+}
+.content .svc-card, .content .pj-anchor, .content .pjcard {
+  grid-area: auto !important;
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+.content .svc-card__link { opacity: 1 !important; transform: none !important; }
+.content .svc-card { position: relative !important; }
+.content .svc-explore-all { margin-top: 24px; }
+.content .svc-dots, .content .svc-tether, .content .pjdots { display: none !important; }
+.content .trail { width: 100%; max-width: 76ch; }
+.content .trail-quotes { min-height: 0; }
+.content .trail-quote {
+  position: static;
+  opacity: 1;
+  transform: none;
+  margin: 0 0 28px;
+}
+
+/* Reveal navigation and content that otherwise accompany the 3D rendering.
+   Keep hidden duplicate heading spans hidden, so each heading reads once. */
+footer.visually-hidden, .content > section.visually-hidden,
+#stats .visually-hidden, .channels > ul.visually-hidden {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 24px clamp(20px, 5vw, 64px);
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+footer.visually-hidden nav { margin-bottom: 24px; }
+footer.visually-hidden h2 { font-size: 24px; margin-bottom: 12px; }
+footer.visually-hidden li, .content > section.visually-hidden li { margin: 12px 0 12px 20px; }
+footer.visually-hidden a, .content > section.visually-hidden a { color: #6ff4ff; text-decoration: underline; }

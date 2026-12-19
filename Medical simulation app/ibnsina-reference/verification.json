@@ -1,0 +1,113 @@
+{
+  "capture_date": "2026-11-17",
+  "saved_resources": 2068,
+  "original_bytes": 228455297,
+  "html_pages_by_host": {
+    "ibnsina.datxoc.com": 1749,
+    "commons.wikimedia.org": 67
+  },
+  "content_types": {
+    "text/html": 1816,
+    "text/plain": 1,
+    "image/jpeg": 88,
+    "text/xml": 1,
+    "text/css": 2,
+    "image/png": 2,
+    "text/javascript": 21,
+    "image/svg+xml": 2,
+    "application/json": 7,
+    "application/pdf": 1,
+    "application/octet-stream": 110,
+    "font/ttf": 17
+  },
+  "checksum_failures": [],
+  "direct_html_asset_gaps": [],
+  "download_errors": {
+    "https://ibnsina.datxoc.com/assets/%23n": "HTTP Error 404: Not Found",
+    "https://securepubads.g.doubleclick.net/pubads_impl.js": "HTTP Error 404: Not Found",
+    "https://pagead2.googlesyndication.com/pagead/js/logging_library.js": "HTTP Error 404: Not Found",
+    "https://pagead2.googlesyndication.com/pubads_impl.js": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/intro-2.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/intro-1.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-extra-sa-4.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-sa-3.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-8.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-extra-sa-1.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-extra-sa-3.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-extra-sa-2.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-extra-sa-0.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-7.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-6.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-5.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-sa-2.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-4.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-sa-1.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-sa-0.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-3.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-2.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-1.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-extra-0.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/intro-0.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-9.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-8.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-7.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-6.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-5.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-4.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-3.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-2.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-0.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/female-1.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-14.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-12.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-10.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-13.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-11.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-9.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-8.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-7.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-6.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-5.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-4.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-3.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-2.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-0.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/body-1.bin": "HTTP Error 404: Not Found",
+    "https://ibnsina.datxoc.com/models/TotalSegmentator v2.0.1 subject s0649, segmentations/esophagus.nii.gz": "URL can't contain control characters. '/models/TotalSegmentator v2.0.1 subject s0649, segmentations/esophagus.nii.gz' (found at least ' ')",
+    "https://ibnsina.datxoc.com/models/TotalSegmentator v2.0.1 subject s0649, segmentations/stomach.nii.gz": "URL can't contain control characters. '/models/TotalSegmentator v2.0.1 subject s0649, segmentations/stomach.nii.gz' (found at least ' ')"
+  },
+  "local_http_checks": [
+    {
+      "url": "http://127.0.0.1:8774/",
+      "status": 200,
+      "bytes": 180423,
+      "local_guard": false
+    },
+    {
+      "url": "http://127.0.0.1:8775/",
+      "status": 200,
+      "bytes": 16984,
+      "local_guard": true
+    },
+    {
+      "url": "http://127.0.0.1:8775/about/",
+      "status": 200,
+      "bytes": 13100,
+      "local_guard": true
+    },
+    {
+      "url": "http://127.0.0.1:8775/ar/",
+      "status": 200,
+      "bytes": 20342,
+      "local_guard": true
+    },
+    {
+      "url": "http://127.0.0.1:8775/ur/",
+      "status": 200,
+      "bytes": 18972,
+      "local_guard": true
+    }
+  ],
+  "visual_browser_qa": "Not performed: browser control previously blocked by URL verification; HTTP and asset checks only",
+  "scope": "Public GET-accessible resources; no private backend or authenticated content"
+}

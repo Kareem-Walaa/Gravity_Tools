@@ -1,0 +1,10 @@
+Record type,Product ID,Option group ID,Option ID,Label or selected combination,Dependency or exclusion rule,Price source or required handoff field,Expected behavior to agree,Owner or approval,Notes
+Product,,,,,,,,,Identify the one real product in scope.
+Option,,,,,,,,,Use one row per selectable option; copy rows as needed.
+Option,,,,,,,,,Use stable IDs from your catalogue or agree IDs before integration.
+Rule,,,,,,,,,Describe which option requires or excludes another option.
+Valid test,,,,,,,Accept the selection and preserve it in the visible summary.,,"Enter actual group ID = option ID pairs, separated by semicolons."
+Invalid test,,,,,,,Prevent or resolve the conflicting selection and explain why.,,Enter actual group ID = option ID pairs and the rule they violate.
+Price source,,,,,,,,,"Name the authoritative system/list and version, or specify quote-only."
+Handoff field,,,,,,,,,One row per required field; name the exact receiving field and source.
+Handoff test,,,,,,,"The agreed recipient receives the selected IDs, quantity and configuration reference.",,Record the test result and approval in the Markdown brief.
